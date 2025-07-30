@@ -1,0 +1,138 @@
+{
+  "webinars": [
+    {
+      "id": 1,
+      "title": "Introduction to System Design",
+      "description": "Learn how to approach and design scalable systems for technical interviews and real-world applications.",
+      "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop",
+      "date": "2025-02-15",
+      "time": "18:00",
+      "duration": "90 minutes",
+      "instructor": "Dr. Sarah Johnson",
+      "attendees": 1250,
+      "maxAttendees": 2000,
+      "level": "Intermediate",
+      "topics": ["Scalability", "Load Balancing", "Database Design", "Caching"],
+      "isFeatured": true,
+      "isLive": true,
+      "registrationLink": "/webinars/system-design"
+    },
+    {
+      "id": 2,
+      "title": "Mastering Data Structures & Algorithms",
+      "description": "Strengthen your DSA skills with practical examples and problem-solving techniques used in top tech companies.",
+      "image": "https://images.unsplash.com/photo-1509966756634-9c23dd6e6815?q=80&w=2076&auto=format&fit=crop",
+      "date": "2025-02-22",
+      "time": "19:00",
+      "duration": "120 minutes",
+      "instructor": "Prof. Michael Chen",
+      "attendees": 980,
+      "maxAttendees": 1500,
+      "level": "Intermediate",
+      "topics": ["Binary Trees", "Dynamic Programming", "Graph Algorithms", "Time Complexity"],
+      "isFeatured": true,
+      "isLive": false,
+      "registrationLink": "/webinars/data-structures-algorithms"
+    },
+    {
+      "id": 3,
+      "title": "Version Control with Git & GitHub",
+      "description": "Understand how to use Git and GitHub for efficient code collaboration and version control.",
+      "image": "https://images.unsplash.com/photo-1556075798-4825dfaaf498?q=80&w=2076&auto=format&fit=crop",
+      "date": "2025-03-01",
+      "time": "17:30",
+      "duration": "75 minutes",
+      "instructor": "Emily Rodriguez",
+      "attendees": 756,
+      "maxAttendees": 1000,
+      "level": "Beginner",
+      "topics": ["Git Basics", "Branching", "Merging", "Collaboration", "GitHub Actions"],
+      "isFeatured": true,
+      "isLive": false,
+      "registrationLink": "/webinars/git-github"
+    },
+    {
+      "id": 4,
+      "title": "Web Development Trends 2025",
+      "description": "A comprehensive guide to modern web development trends, frameworks, and best practices for 2025.",
+      "image": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=2072&auto=format&fit=crop",
+      "date": "2025-03-08",
+      "time": "20:00",
+      "duration": "100 minutes",
+      "instructor": "David Kim",
+      "attendees": 1420,
+      "maxAttendees": 2500,
+      "level": "All Levels",
+      "topics": ["Next.js 15", "Server Components", "Edge Computing", "AI Integration"],
+      "isFeatured": true,
+      "isLive": false,
+      "registrationLink": "/webinars/web-trends-2025"
+    },
+    {
+      "id": 5,
+      "title": "DevOps Fundamentals",
+      "description": "Explore CI/CD pipelines, Docker, Kubernetes, and how DevOps enhances software delivery.",
+      "image": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072&auto=format&fit=crop",
+      "date": "2025-03-15",
+      "time": "18:30",
+      "duration": "110 minutes",
+      "instructor": "Alex Thompson",
+      "attendees": 567,
+      "maxAttendees": 800,
+      "level": "Intermediate",
+      "topics": ["Docker", "Kubernetes", "CI/CD", "Monitoring", "Infrastructure as Code"],
+      "isFeatured": true,
+      "isLive": false,
+      "registrationLink": "/webinars/devops-fundamentals"
+    },
+    {
+      "id": 6,
+      "title": "Cracking the Coding Interview",
+      "description": "Essential strategies and techniques for technical interviews at top tech companies like FAANG.",
+      "image": "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=2070&auto=format&fit=crop",
+      "date": "2025-03-22",
+      "time": "19:30",
+      "duration": "95 minutes",
+      "instructor": "Dr. Lisa Wang",
+      "attendees": 2150,
+      "maxAttendees": 3000,
+      "level": "All Levels",
+      "topics": ["Interview Preparation", "Problem Solving", "System Design", "Behavioral Questions"],
+      "isFeatured": true,
+      "isLive": false,
+      "registrationLink": "/webinars/coding-interview"
+    }
+  ],
+  "pastWebinars": [
+    {
+      "id": 101,
+      "title": "Introduction to Machine Learning",
+      "date": "2025-01-20",
+      "attendees": 3200,
+      "rating": 4.9,
+      "recordingUrl": "/recordings/intro-ml"
+    },
+    {
+      "id": 102,
+      "title": "React Performance Optimization",
+      "date": "2025-01-15",
+      "attendees": 1800,
+      "rating": 4.7,
+      "recordingUrl": "/recordings/react-performance"
+    }
+  ],
+  "categories": [
+    "Web Development",
+    "Data Science",
+    "DevOps",
+    "Career Development",
+    "Mobile Development",
+    "Cybersecurity"
+  ],
+  "stats": {
+    "totalWebinars": 156,
+    "totalAttendees": 45000,
+    "averageRating": 4.8,
+    "upcomingWebinars": 12
+  }
+}
