@@ -11,14 +11,7 @@ if (!supabaseUrl || !supabaseAnonKey) {
 // Client-side Supabase client
 export const supabase = createClient<Database>(
   supabaseUrl || 'https://placeholder.supabase.co', 
-  supabaseAnonKey || 'placeholder-key', 
-  {
-    auth: {
-      persistSession: true,
-      autoRefreshToken: true,
-      detectSessionInUrl: true,
-    },
-  }
+  supabaseAnonKey || 'placeholder-key'
 );
 
 // Admin client for server-side operations

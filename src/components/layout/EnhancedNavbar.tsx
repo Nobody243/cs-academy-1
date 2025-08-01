@@ -18,24 +18,14 @@ import {
 } from "@/components/ui/navigation-menu";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import {
   GraduationCap,
   BookOpen,
   Users,
   Award,
-  ChevronDown,
   Menu,
   Search,
-  Bell,
   User,
   Settings,
   LogOut,
@@ -344,57 +334,30 @@ function EnhancedNavbar() {
 
             {isAuthenticated ? (
               <>
-                {/* Notifications - Hidden on small screens */}
-                <Button variant="ghost" size="sm" className="hidden md:flex text-gray-700 dark:text-slate-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-200/50 dark:hover:bg-slate-800/50 relative p-2">
-                  <Bell className="w-4 h-4" />
-                  <div className="absolute -top-1 -right-1 w-2 h-2 bg-red-500 rounded-full"></div>
-                </Button>
-
-                {/* User Menu */}
-                <DropdownMenu>
-                  <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" className="hidden md:flex items-center space-x-1 lg:space-x-2 text-gray-700 dark:text-slate-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-200/50 dark:hover:bg-slate-800/50 p-2">
-                      <Avatar className="w-6 h-6 lg:w-8 lg:h-8">
-                        <AvatarFallback className="text-xs bg-teal-600 text-white">
-                          {user?.user_metadata?.full_name?.charAt(0)?.toUpperCase() || user?.email?.charAt(0)?.toUpperCase() || 'U'}
-                        </AvatarFallback>
-                      </Avatar>
-                      <ChevronDown className="w-3 h-3 lg:w-4 lg:h-4" />
-                    </Button>
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end" className="w-48 lg:w-56 bg-white dark:bg-slate-900 border-gray-200 dark:border-slate-800">
-                    <DropdownMenuLabel className="text-gray-900 dark:text-slate-200 text-sm">
-                      {user?.user_metadata?.full_name || user?.email || 'User Account'}
-                    </DropdownMenuLabel>
-                    <DropdownMenuSeparator className="bg-gray-200 dark:bg-slate-800" />
-                    <DropdownMenuItem asChild>
-                      <Link href="/profile" className="text-gray-700 dark:text-slate-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-slate-800 text-sm cursor-pointer">
-                        <User className="w-4 h-4 mr-2" />
-                        Profile
-                      </Link>
-                    </DropdownMenuItem>
-                    <DropdownMenuItem asChild>
-                      <Link href="/dashboard" className="text-gray-700 dark:text-slate-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-slate-800 text-sm cursor-pointer">
-                        <BookOpen className="w-4 h-4 mr-2" />
-                        Dashboard
-                      </Link>
-                    </DropdownMenuItem>
-                    <DropdownMenuItem asChild>
-                      <Link href="/dashboard?tab=courses" className="text-gray-700 dark:text-slate-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-slate-800 text-sm cursor-pointer">
-                        <Award className="w-4 h-4 mr-2" />
-                        My Courses
-                      </Link>
-                    </DropdownMenuItem>
-                    <DropdownMenuSeparator className="bg-gray-200 dark:bg-slate-800" />
-                    <DropdownMenuItem 
+                {/* Simple User Status with Logout on Hover */}
+                <div className="relative group">
+                  <div className="flex items-center space-x-2 px-3 py-2 rounded-lg bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-300">
+                    <Avatar className="w-6 h-6">
+                      <AvatarFallback className="text-xs bg-green-600 text-white">
+                        {user?.user_metadata?.full_name?.charAt(0)?.toUpperCase() || user?.email?.charAt(0)?.toUpperCase() || 'U'}
+                      </AvatarFallback>
+                    </Avatar>
+                    <span className="hidden md:block text-sm font-medium">
+                      {user?.user_metadata?.full_name || user?.email?.split('@')[0] || 'User'}
+                    </span>
+                  </div>
+                  
+                  {/* Logout Button - Shows on Hover */}
+                  <div className="absolute top-full right-0 mt-1 opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-50">
+                    <button
                       onClick={handleSignOut}
-                      className="text-red-600 dark:text-red-400 hover:text-red-700 dark:hover:text-red-300 hover:bg-red-50 dark:hover:bg-red-900/20 text-sm cursor-pointer"
+                      className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg text-sm font-medium shadow-lg whitespace-nowrap"
                     >
-                      <LogOut className="w-4 h-4 mr-2" />
+                      <LogOut className="w-4 h-4 mr-2 inline" />
                       Sign Out
-                    </DropdownMenuItem>
-                  </DropdownMenuContent>
-                </DropdownMenu>
+                    </button>
+                  </div>
+                </div>
               </>
             ) : (
               <>

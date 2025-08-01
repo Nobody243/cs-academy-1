@@ -14,7 +14,6 @@ export default function SignUpPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [fullName, setFullName] = useState('');
-  const [role, setRole] = useState('student');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
@@ -40,16 +39,16 @@ export default function SignUpPage() {
     setSuccess('');
 
     try {
-      const { error } = await signUp(email, password, { full_name: fullName, role });
+      const { error } = await signUp(email, password, { full_name: fullName });
       
       if (error) {
         setError(error.message);
       } else {
-        setSuccess('Account created successfully! Please check your email for verification.');
+        setSuccess('Account created successfully! You can now sign in.');
         // Redirect after a delay
         setTimeout(() => {
           router.push('/auth/signin');
-        }, 3000);
+        }, 2000);
       }
     } catch {
       setError('An unexpected error occurred');
@@ -125,21 +124,6 @@ export default function SignUpPage() {
                 required
               />
               <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">Must be at least 6 characters</p>
-            </div>
-            
-            <div>
-              <label htmlFor="role" className="block text-sm font-medium mb-1 text-gray-700 dark:text-gray-300">
-                I am a
-              </label>
-              <select
-                id="role"
-                value={role}
-                onChange={(e) => setRole(e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100"
-              >
-                <option value="student">Student</option>
-                <option value="instructor">Instructor</option>
-              </select>
             </div>
             
             <Button
