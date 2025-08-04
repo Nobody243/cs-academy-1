@@ -43,17 +43,23 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     setTheme(prev => prev === 'dark' ? 'light' : 'dark');
   };
 
-  // Prevent hydration mismatch
-  if (!mounted) {
-    return <div className="dark">{children}</div>;
-  }
-
   const value = {
     theme,
     toggleTheme,
     isDark: theme === 'dark',
     isLight: theme === 'light'
   };
+
+  // Prevent hydration mismatch while still providing context
+  if (!mounted) {
+    return (
+      <ThemeContext.Provider value={value}>
+        <div className="dark">
+          {children}
+        </div>
+      </ThemeContext.Provider>
+    );
+  }
 
   return (
     <ThemeContext.Provider value={value}>

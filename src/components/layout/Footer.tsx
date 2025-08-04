@@ -64,7 +64,7 @@ function Footer() {
     <footer className={`py-4 sm:py-6 md:py-8 border-t transition-colors duration-300 ${
       theme === 'dark' 
         ? 'bg-gray-900 text-gray-300 border-gray-800' 
-        : 'bg-gray-50 text-gray-700 border-gray-200'
+        : 'bg-gradient-to-r from-slate-50 via-white to-rose-50/30 text-gray-700 border-slate-200/60'
     }`}>
       <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
         {/* Mobile Layout - Stack everything vertically */}

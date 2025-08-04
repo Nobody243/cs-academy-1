@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { createClient } from '@/lib/supabase/middleware';
+import { createClient } from '@/lib/supabase/server';
 
 export async function GET(request: NextRequest) {
   try {
-    const { supabase } = createClient(request);
+    const supabase = await createClient();
     const { searchParams } = new URL(request.url);
     
     // Optional filters
@@ -43,16 +43,34 @@ export async function GET(request: NextRequest) {
     if (error) {
       console.error('Error fetching courses:', error);
       return NextResponse.json(
-        { error: 'Failed to fetch courses' },
+        { 
+          error: 'Course Catalog Unavailable',
+          message: 'We\'re having trouble loading the course catalog right now.',
+          details: 'Please refresh the page or try again in a few moments.',
+          type: 'database_error'
+        },
         { status: 500 }
       );
     }
 
-    return NextResponse.json({ courses });
+    return NextResponse.json({ 
+      success: true,
+      courses,
+      message: courses.length > 0 ? 
+        `Found ${courses.length} amazing course${courses.length !== 1 ? 's' : ''} for you! 📚` : 
+        'No courses found matching your criteria.',
+      total_count: courses.length,
+      type: 'success'
+    });
   } catch (error) {
     console.error('API Error:', error);
     return NextResponse.json(
-      { error: 'Internal server error' },
+      { 
+        error: 'Server Error',
+        message: 'We encountered an issue while loading the courses.',
+        details: 'Our team has been notified. Please try refreshing the page.',
+        type: 'server_error'
+      },
       { status: 500 }
     );
   }
@@ -60,14 +78,19 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   try {
-    const { supabase } = createClient(request);
+    const supabase = await createClient();
     
     // Check if user is authenticated
     const { data: { user }, error: authError } = await supabase.auth.getUser();
     
     if (authError || !user) {
       return NextResponse.json(
-        { error: 'Unauthorized' },
+        { 
+          error: 'Authentication Required',
+          message: 'Please sign in to create a course.',
+          details: 'You must be logged in as an instructor to create courses.',
+          type: 'authentication_error'
+        },
         { status: 401 }
       );
     }
@@ -88,8 +111,21 @@ export async function POST(request: NextRequest) {
 
     // Validate required fields
     if (!title || !description || !category || !level) {
+      const missingFields = [
+        !title && 'title',
+        !description && 'description',
+        !category && 'category',
+        !level && 'level'
+      ].filter(Boolean);
+
       return NextResponse.json(
-        { error: 'Missing required fields' },
+        { 
+          error: 'Course Information Incomplete',
+          message: 'Please fill in all required fields to create your course.',
+          details: 'A complete course needs a title, description, category, and difficulty level.',
+          missing_fields: missingFields,
+          type: 'validation_error'
+        },
         { status: 400 }
       );
     }
@@ -116,16 +152,37 @@ export async function POST(request: NextRequest) {
     if (error) {
       console.error('Error creating course:', error);
       return NextResponse.json(
-        { error: 'Failed to create course' },
+        { 
+          error: 'Course Creation Failed',
+          message: 'We couldn\'t create your course at this time.',
+          details: 'Please check your information and try again. If the problem persists, contact support.',
+          type: 'database_error'
+        },
         { status: 500 }
       );
     }
 
-    return NextResponse.json({ course }, { status: 201 });
+    return NextResponse.json({ 
+      success: true,
+      course,
+      message: 'Course Created Successfully! 🎉',
+      details: 'Your course has been created as a draft. You can publish it when you\'re ready.',
+      next_steps: [
+        'Review your course content',
+        'Add lessons and materials',
+        'Publish when ready'
+      ],
+      type: 'success'
+    }, { status: 201 });
   } catch (error) {
     console.error('API Error:', error);
     return NextResponse.json(
-      { error: 'Internal server error' },
+      { 
+        error: 'Server Error',
+        message: 'We encountered an unexpected issue while creating your course.',
+        details: 'Our team has been notified. Please try again in a few minutes.',
+        type: 'server_error'
+      },
       { status: 500 }
     );
   }

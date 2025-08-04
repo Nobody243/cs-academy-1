@@ -42,7 +42,7 @@ export default function CourseCard({ course, className = "" }: CourseCardProps) 
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
         <div className="absolute top-3 left-3 flex gap-2">
           {course.featured && (
-            <Badge className="bg-gradient-to-r from-teal-500 to-blue-500 text-white">
+            <Badge className="bg-gradient-to-r from-teal-500 to-cyan-500 text-white">
               <Star className="w-3 h-3 mr-1 fill-current" />
               Featured
             </Badge>
@@ -101,7 +101,7 @@ export default function CourseCard({ course, className = "" }: CourseCardProps) 
         
         <Link 
           href={`/courses/${course.slug}`}
-          className="inline-flex items-center justify-center w-full px-4 py-3 bg-gradient-to-r from-teal-600 to-blue-600 hover:from-teal-700 hover:to-blue-700 text-white font-medium rounded-lg transition-all duration-300 transform hover:scale-105 group/button"
+          className="inline-flex items-center justify-center w-full px-4 py-3 bg-gradient-to-r from-teal-600 to-cyan-600 hover:from-teal-700 hover:to-cyan-700 text-white font-medium rounded-lg transition-all duration-300 transform hover:scale-105 group/button"
         >
           Learn More
           <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover/button:translate-x-1" />

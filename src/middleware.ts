@@ -1,31 +1,76 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { createClient } from '@/lib/supabase/middleware';
+import { createServerClient } from '@supabase/ssr'
+import { NextResponse } from 'next/server'
+import type { NextRequest } from 'next/server'
 
-export async function middleware(request: NextRequest) {
-  const { supabase, response } = createClient(request);
-
-  // Get current session
-  const { data: { session } } = await supabase.auth.getSession();
+export async function middleware(req: NextRequest) {
+  const res = NextResponse.next()
   
-  const isLoggedIn = !!session;
-  const pathname = request.nextUrl.pathname;
+  const supabase = createServerClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    {
+      cookies: {
+        getAll() {
+          return req.cookies.getAll()
+        },
+        setAll(cookiesToSet) {
+          cookiesToSet.forEach(({ name, value, options }) => {
+            res.cookies.set(name, value, options)
+          })
+        },
+      },
+    }
+  )
 
-  // Define protected routes (everything except homepage and auth)
-  const isPublicRoute = 
-    pathname === '/' || 
-    pathname.startsWith('/auth/') ||
-    pathname.startsWith('/_next/') ||
-    pathname.startsWith('/api/auth/') ||
-    pathname === '/favicon.ico';
+  try {
+    // Refresh session if expired - required for Server Components
+    const { data: { session }, error } = await supabase.auth.getSession()
+    
+    if (error) {
+      console.error('Auth error in middleware:', error)
+      // Continue without authentication for public routes
+    }
 
-  // If user is not logged in and trying to access protected route
-  if (!isLoggedIn && !isPublicRoute) {
-    const signInUrl = new URL('/auth/signin', request.url);
-    signInUrl.searchParams.set('redirectTo', pathname);
-    return NextResponse.redirect(signInUrl);
+    // Define route categories
+    const protectedRoutes = ['/dashboard', '/profile', '/admin']
+    const authRoutes = ['/auth/signin', '/auth/signup', '/auth/reset-password']
+    const publicRoutes = ['/', '/courses', '/about', '/contact', '/instructors']
+    const apiRoutes = ['/api']
+    
+    const pathname = req.nextUrl.pathname
+    const isApiRoute = apiRoutes.some(route => pathname.startsWith(route))
+    const isAuthRoute = authRoutes.some(route => pathname.startsWith(route))
+    const isProtectedRoute = protectedRoutes.some(route => pathname.startsWith(route))
+    const isPublicRoute = publicRoutes.some(route => pathname === route || pathname.startsWith(route + '/'))
+
+    // Allow API routes to pass through without auth checks
+    if (isApiRoute) {
+      return res
+    }
+
+    // Allow access to public routes regardless of auth status
+    if (isPublicRoute) {
+      return res
+    }
+
+    // Redirect authenticated users away from auth pages to dashboard
+    if (session && isAuthRoute) {
+      return NextResponse.redirect(new URL('/dashboard', req.url))
+    }
+
+    // Redirect unauthenticated users from protected routes to signin
+    if (!session && isProtectedRoute) {
+      const redirectUrl = new URL('/auth/signin', req.url)
+      redirectUrl.searchParams.set('redirectTo', pathname)
+      return NextResponse.redirect(redirectUrl)
+    }
+
+    return res
+  } catch (error) {
+    console.error('Middleware error:', error)
+    // On error, allow the request to continue
+    return res
   }
-
-  return response;
 }
 
 export const config = {

@@ -92,19 +92,26 @@ export default function ContactPage() {
 
   return (
     <ProtectedRoute>
-      <div className="min-h-screen bg-white dark:bg-black/[0.96] antialiased bg-grid-black/[0.02] dark:bg-grid-white/[0.02]">
+      <div className="min-h-screen bg-gradient-to-b from-gray-50 via-white to-gray-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 transition-colors duration-300">
+        <div className="relative">
         <Spotlight
-          className="-top-60 -left-40 md:-left-20 md:-top-40"
-          fill="teal"
+          className="hidden sm:block -top-60 -left-40 md:-left-20 md:-top-40"
+          fill="white"
+          id="contact-spotlight-desktop"
+        />
+        <Spotlight
+          className="sm:hidden -top-20 -left-10 h-[60vh] w-[120vw]"
+          fill="white"
+          id="contact-spotlight-mobile"
         />
         
         {/* Hero Section */}
         <section className="pt-20 pb-12 relative">
           <div className="container mx-auto px-4 text-center">
             <h1 className="text-4xl md:text-6xl font-bold text-gray-900 dark:text-white mb-6">
-              Get in <span className="text-teal-500 dark:text-teal-400">Touch</span>
+              Get in <span className="text-teal-600 dark:text-teal-400">Touch</span>
             </h1>
-            <p className="text-xl text-gray-600 dark:text-neutral-300 max-w-2xl mx-auto mb-8">
+            <p className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto mb-8">
               Ready to start your journey in computer science? We are here to help you every step of the way.
             </p>
           </div>
@@ -123,14 +130,14 @@ export default function ContactPage() {
                   <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-6">Contact Information</h2>
                   <div className="grid gap-6">
                     {contactInfo.map((info, index) => (
-                      <div key={index} className="flex items-start gap-4 p-6 bg-gray-50 dark:bg-slate-900/30 rounded-xl border border-gray-200 dark:border-slate-800">
+                      <div key={index} className="flex items-start gap-4 p-6 bg-white dark:bg-slate-800/50 rounded-xl border border-gray-200 dark:border-slate-700">
                         <div className="flex-shrink-0">
-                          <info.icon className="w-6 h-6 text-teal-500 dark:text-teal-400" />
+                          <info.icon className="w-6 h-6 text-teal-600 dark:text-teal-400" />
                         </div>
                         <div>
                           <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-1">{info.title}</h3>
-                          <p className="text-gray-600 dark:text-neutral-300 mb-1">{info.content}</p>
-                          <p className="text-sm text-gray-500 dark:text-neutral-400">{info.subtext}</p>
+                          <p className="text-gray-600 dark:text-gray-300 mb-1">{info.content}</p>
+                          <p className="text-sm text-gray-500 dark:text-gray-400">{info.subtext}</p>
                         </div>
                       </div>
                     ))}
@@ -142,13 +149,13 @@ export default function ContactPage() {
                   <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Department Contacts</h3>
                   <div className="grid gap-4">
                     {departments.map((dept, index) => (
-                      <div key={index} className="flex items-center gap-4 p-4 bg-gray-50 dark:bg-slate-900/30 rounded-lg border border-gray-200 dark:border-slate-800">
-                        <dept.icon className="w-5 h-5 text-teal-500 dark:text-teal-400" />
+                      <div key={index} className="flex items-center gap-4 p-4 bg-white dark:bg-slate-800/50 rounded-lg border border-gray-200 dark:border-slate-700">
+                        <dept.icon className="w-5 h-5 text-teal-600 dark:text-teal-400" />
                         <div className="flex-1">
                           <h4 className="font-semibold text-gray-900 dark:text-white">{dept.title}</h4>
-                          <p className="text-sm text-gray-500 dark:text-neutral-400">{dept.contact}</p>
+                          <p className="text-sm text-gray-500 dark:text-gray-400">{dept.contact}</p>
                         </div>
-                        <div className="text-sm text-gray-600 dark:text-neutral-300">{dept.phone}</div>
+                        <div className="text-sm text-gray-600 dark:text-gray-300">{dept.phone}</div>
                       </div>
                     ))}
                   </div>
@@ -159,25 +166,25 @@ export default function ContactPage() {
         </section>
 
         {/* FAQ Section */}
-        <section className="py-16 bg-gray-100 dark:bg-slate-900/30">
+        <section className="py-16 bg-gray-50 dark:bg-slate-900/50">
           <div className="container mx-auto px-4">
             <div className="text-center mb-12">
               <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">
                 Frequently Asked Questions
               </h2>
-              <p className="text-gray-600 dark:text-neutral-300 max-w-2xl mx-auto">
+              <p className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
                 Find answers to common questions about our programs and admissions process.
               </p>
             </div>
             <div className="max-w-4xl mx-auto">
               <div className="grid gap-6">
                 {faqs.map((faq, index) => (
-                  <div key={index} className="bg-gray-50 dark:bg-slate-900/50 p-6 rounded-xl border border-gray-200 dark:border-slate-800">
+                  <div key={index} className="bg-white dark:bg-slate-800/50 p-6 rounded-xl border border-gray-200 dark:border-slate-700">
                     <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-3 flex items-center gap-2">
-                      <MessageSquare className="w-5 h-5 text-teal-500 dark:text-teal-400" />
+                      <MessageSquare className="w-5 h-5 text-teal-600 dark:text-teal-400" />
                       {faq.question}
                     </h3>
-                    <p className="text-gray-600 dark:text-neutral-300">{faq.answer}</p>
+                    <p className="text-gray-600 dark:text-gray-300">{faq.answer}</p>
                   </div>
                 ))}
               </div>
@@ -192,17 +199,17 @@ export default function ContactPage() {
               <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">
                 Visit Our Campus
               </h2>
-              <p className="text-gray-600 dark:text-neutral-300 max-w-2xl mx-auto">
+              <p className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
                 Located in the heart of Silicon Valley, our state-of-the-art campus is easily accessible and equipped with modern facilities.
               </p>
             </div>
-            <div className="bg-gray-50 dark:bg-slate-900/50 p-8 rounded-2xl border border-gray-200 dark:border-slate-800">
-              <div className="aspect-w-16 aspect-h-9 bg-gray-200 dark:bg-slate-800 rounded-lg flex items-center justify-center">
+            <div className="bg-white dark:bg-slate-800/50 p-8 rounded-2xl border border-gray-200 dark:border-slate-700">
+              <div className="aspect-w-16 aspect-h-9 bg-gray-100 dark:bg-slate-700 rounded-lg flex items-center justify-center">
                 <div className="text-center">
-                  <MapPin className="w-12 h-12 text-teal-500 dark:text-teal-400 mx-auto mb-4" />
+                  <MapPin className="w-12 h-12 text-teal-600 dark:text-teal-400 mx-auto mb-4" />
                   <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">Interactive Map</h3>
-                  <p className="text-gray-600 dark:text-neutral-400">Map integration would be implemented here</p>
-                  <p className="text-sm text-gray-500 dark:text-neutral-500 mt-4">
+                  <p className="text-gray-600 dark:text-gray-300">Map integration would be implemented here</p>
+                  <p className="text-sm text-gray-500 dark:text-gray-400 mt-4">
                     123 Tech Street, Silicon Valley, CA 94000
                   </p>
                 </div>
@@ -210,6 +217,7 @@ export default function ContactPage() {
             </div>
           </div>
         </section>
+        </div>
       </div>
     </ProtectedRoute>
   );

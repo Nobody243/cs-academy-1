@@ -18,7 +18,7 @@ import {
 } from "@/components/ui/navigation-menu";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet";
 import {
   GraduationCap,
   BookOpen,
@@ -142,8 +142,15 @@ function EnhancedNavbar() {
   };
 
   const handleSignOut = async () => {
-    await signOut();
-    router.push('/');
+    try {
+      const { error } = await signOut();
+      if (!error) {
+        router.push('/');
+        router.refresh(); // Force a refresh to clear auth state
+      }
+    } catch (error) {
+      console.error('Sign out error:', error);
+    }
   };
 
   useEffect(() => {
@@ -158,7 +165,7 @@ function EnhancedNavbar() {
     <header className={cn(
       "sticky top-0 z-50 w-full transition-all duration-300",
       isScrolled 
-        ? "bg-white/95 dark:bg-slate-950/95 backdrop-blur-md border-b border-gray-200/50 dark:border-slate-800/50 shadow-lg" 
+        ? "bg-white/95 backdrop-blur-md border-b border-slate-200/60 shadow-lg dark:bg-slate-950/95 dark:border-slate-800/50" 
         : "bg-transparent"
     )}>
       <div className="container mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
@@ -166,13 +173,13 @@ function EnhancedNavbar() {
           {/* Logo - Responsive sizing */}
           <Link href="/" className="flex items-center space-x-2 sm:space-x-3 group">
             <div className="relative">
-              <div className="w-8 h-8 sm:w-10 sm:h-10 bg-gradient-to-br from-teal-400 via-blue-500 to-purple-600 rounded-lg sm:rounded-xl flex items-center justify-center shadow-lg transform group-hover:scale-110 transition-transform duration-300">
+              <div className="w-8 h-8 sm:w-10 sm:h-10 bg-gradient-to-br from-teal-400 via-cyan-500 to-purple-600 rounded-lg sm:rounded-xl flex items-center justify-center shadow-lg transform group-hover:scale-110 transition-transform duration-300">
                 <GraduationCap className="w-4 h-4 sm:w-6 sm:h-6 text-white" />
               </div>
               <div className="absolute -top-1 -right-1 w-2 h-2 sm:w-3 sm:h-3 bg-emerald-400 rounded-full animate-pulse"></div>
             </div>
             <div className="flex flex-col">
-              <span className="text-lg sm:text-xl font-bold bg-gradient-to-r from-teal-400 via-blue-400 to-purple-400 bg-clip-text text-transparent">
+              <span className="text-lg sm:text-xl font-bold bg-gradient-to-r from-teal-400 via-cyan-400 to-purple-400 bg-clip-text text-transparent">
                 CS Academy
               </span>
               <span className="text-xs text-gray-600 dark:text-slate-400 -mt-1 hidden sm:block">Learn. Code. Excel.</span>
@@ -194,7 +201,7 @@ function EnhancedNavbar() {
                       <div className="row-span-3">
                         <NavigationMenuLink asChild>
                           <Link
-                            className="flex h-full w-full select-none flex-col justify-end rounded-md bg-gradient-to-b from-teal-500/20 to-blue-600/20 p-4 lg:p-6 no-underline outline-none focus:shadow-md hover:bg-gradient-to-b hover:from-teal-500/30 hover:to-blue-600/30 transition-all"
+                            className="flex h-full w-full select-none flex-col justify-end rounded-md bg-gradient-to-b from-teal-500/20 to-cyan-600/20 p-4 lg:p-6 no-underline outline-none focus:shadow-md hover:bg-gradient-to-b hover:from-teal-500/30 hover:to-cyan-600/30 transition-all"
                             href="/courses"
                             onClick={(e) => handleNavClick('/courses', e)}
                           >
@@ -334,9 +341,9 @@ function EnhancedNavbar() {
 
             {isAuthenticated ? (
               <>
-                {/* Simple User Status with Logout on Hover */}
+                {/* User Dropdown with Dashboard and Sign Out */}
                 <div className="relative group">
-                  <div className="flex items-center space-x-2 px-3 py-2 rounded-lg bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-300">
+                  <div className="flex items-center space-x-2 px-3 py-2 rounded-lg bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-300 cursor-pointer hover:bg-green-200 dark:hover:bg-green-900/50 transition-colors">
                     <Avatar className="w-6 h-6">
                       <AvatarFallback className="text-xs bg-green-600 text-white">
                         {user?.user_metadata?.full_name?.charAt(0)?.toUpperCase() || user?.email?.charAt(0)?.toUpperCase() || 'U'}
@@ -347,15 +354,24 @@ function EnhancedNavbar() {
                     </span>
                   </div>
                   
-                  {/* Logout Button - Shows on Hover */}
-                  <div className="absolute top-full right-0 mt-1 opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-50">
-                    <button
-                      onClick={handleSignOut}
-                      className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg text-sm font-medium shadow-lg whitespace-nowrap"
-                    >
-                      <LogOut className="w-4 h-4 mr-2 inline" />
-                      Sign Out
-                    </button>
+                  {/* Dropdown Menu - Shows on Hover */}
+                  <div className="absolute top-full right-0 mt-1 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                    <div className="bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700 rounded-lg shadow-lg py-2 min-w-[160px] transform translate-y-1 group-hover:translate-y-0 transition-transform duration-200">
+                      <Link 
+                        href="/dashboard"
+                        className="flex items-center px-4 py-2 text-sm text-gray-700 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-slate-800 transition-colors"
+                      >
+                        <Settings className="w-4 h-4 mr-3" />
+                        Dashboard
+                      </Link>
+                      <button
+                        onClick={handleSignOut}
+                        className="w-full flex items-center px-4 py-2 text-sm text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
+                      >
+                        <LogOut className="w-4 h-4 mr-3" />
+                        Sign Out
+                      </button>
+                    </div>
                   </div>
                 </div>
               </>
@@ -370,7 +386,7 @@ function EnhancedNavbar() {
                 
                 {/* Sign Up Button */}
                 <Link href="/auth/signup">
-                  <Button className="bg-gradient-to-r from-teal-500 to-blue-600 hover:from-teal-600 hover:to-blue-700 text-white font-medium px-3 lg:px-6 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 text-sm">
+                  <Button className="bg-gradient-to-r from-teal-500 to-cyan-600 hover:from-teal-600 hover:to-cyan-700 text-white font-medium px-3 lg:px-6 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 text-sm">
                     <GraduationCap className="w-4 h-4 mr-1 lg:mr-2" />
                     Sign Up
                   </Button>
@@ -379,7 +395,7 @@ function EnhancedNavbar() {
             )}
 
             {/* CTA Button - Responsive sizing */}
-            <Button className="hidden sm:flex bg-gradient-to-r from-teal-500 to-blue-600 hover:from-teal-600 hover:to-blue-700 text-white font-medium px-3 lg:px-6 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 text-sm">
+            <Button className="hidden sm:flex bg-gradient-to-r from-teal-500 to-cyan-600 hover:from-teal-600 hover:to-cyan-700 text-white font-medium px-3 lg:px-6 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 text-sm">
               <GraduationCap className="w-4 h-4 mr-1 lg:mr-2" />
               <span className="hidden lg:inline">Enroll Now</span>
               <span className="lg:hidden">Enroll</span>
@@ -393,14 +409,17 @@ function EnhancedNavbar() {
                 </Button>
               </SheetTrigger>
               <SheetContent side="right" className="w-[280px] sm:w-[300px] bg-white dark:bg-slate-950 border-gray-200 dark:border-slate-800">
+                {/* Hidden title for accessibility */}
+                <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
+                
                 <div className="flex flex-col space-y-6 mt-6">
                   {/* Mobile Header */}
                   <div className="flex items-center justify-between">
                     <div className="flex items-center space-x-3">
-                      <div className="w-8 h-8 bg-gradient-to-br from-teal-400 via-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
+                      <div className="w-8 h-8 bg-gradient-to-br from-teal-400 via-cyan-500 to-purple-600 rounded-lg flex items-center justify-center">
                         <GraduationCap className="w-5 h-5 text-white" />
                       </div>
-                      <span className="text-lg font-bold bg-gradient-to-r from-teal-400 to-blue-400 bg-clip-text text-transparent">
+                      <span className="text-lg font-bold bg-gradient-to-r from-teal-400 to-cyan-400 bg-clip-text text-transparent">
                         CS Academy
                       </span>
                     </div>
@@ -457,24 +476,52 @@ function EnhancedNavbar() {
                   </nav>
 
                   {/* Mobile CTA */}
-                  <Button className="w-full bg-gradient-to-r from-teal-500 to-blue-600 hover:from-teal-600 hover:to-blue-700 text-white font-medium shadow-lg text-sm">
+                  <Button className="w-full bg-gradient-to-r from-teal-500 to-cyan-600 hover:from-teal-600 hover:to-cyan-700 text-white font-medium shadow-lg text-sm">
                     <GraduationCap className="w-4 h-4 mr-2" />
                     Enroll Now
                   </Button>
 
                   {/* Mobile User Actions */}
                   <div className="flex flex-col space-y-1 pt-4 border-t border-gray-200 dark:border-slate-800">
-                    <Button variant="ghost" className="justify-start text-gray-700 dark:text-slate-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-slate-800/50 text-sm" disabled>
+                    {isAuthenticated ? (
+                      <>
+                        <Link href="/dashboard" onClick={() => setIsMobileMenuOpen(false)}>
+                          <Button variant="ghost" className="w-full justify-start text-gray-700 dark:text-slate-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-slate-800/50 text-sm">
+                            <Settings className="w-4 h-4 mr-3" />
+                            Dashboard
+                          </Button>
+                        </Link>
+                        <Button 
+                          variant="ghost" 
+                          onClick={() => {
+                            handleSignOut();
+                            setIsMobileMenuOpen(false);
+                          }}
+                          className="w-full justify-start text-red-600 dark:text-red-400 hover:text-red-700 dark:hover:text-red-300 hover:bg-red-50 dark:hover:bg-red-900/20 text-sm"
+                        >
+                          <LogOut className="w-4 h-4 mr-3" />
+                          Sign Out
+                        </Button>
+                      </>
+                    ) : (
+                      <>
+                        <Link href="/auth/signin" onClick={() => setIsMobileMenuOpen(false)}>
+                          <Button variant="ghost" className="w-full justify-start text-gray-700 dark:text-slate-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-slate-800/50 text-sm">
+                            <User className="w-4 h-4 mr-3" />
+                            Sign In
+                          </Button>
+                        </Link>
+                        <Link href="/auth/signup" onClick={() => setIsMobileMenuOpen(false)}>
+                          <Button variant="ghost" className="w-full justify-start text-teal-600 dark:text-teal-400 hover:text-teal-700 dark:hover:text-teal-300 hover:bg-teal-50 dark:hover:bg-teal-900/20 text-sm">
+                            <GraduationCap className="w-4 h-4 mr-3" />
+                            Sign Up
+                          </Button>
+                        </Link>
+                      </>
+                    )}
+                    <Button variant="ghost" className="w-full justify-start text-gray-700 dark:text-slate-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-slate-800/50 text-sm" disabled>
                       <Search className="w-4 h-4 mr-3" />
                       Search (Coming Soon)
-                    </Button>
-                    <Button variant="ghost" className="justify-start text-gray-700 dark:text-slate-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-slate-800/50 text-sm">
-                      <User className="w-4 h-4 mr-3" />
-                      Profile
-                    </Button>
-                    <Button variant="ghost" className="justify-start text-gray-700 dark:text-slate-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-slate-800/50 text-sm">
-                      <Settings className="w-4 h-4 mr-3" />
-                      Settings
                     </Button>
                   </div>
                 </div>

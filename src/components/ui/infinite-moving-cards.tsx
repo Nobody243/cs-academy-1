@@ -41,11 +41,11 @@ export const InfiniteMovingCards = ({
         }
 
         if (speed === "fast") {
-          containerRef.current.style.setProperty("--animation-duration", "20s");
+          containerRef.current.style.setProperty("--animation-duration", "30s");
         } else if (speed === "normal") {
-          containerRef.current.style.setProperty("--animation-duration", "40s");
+          containerRef.current.style.setProperty("--animation-duration", "50s");
         } else {
-          containerRef.current.style.setProperty("--animation-duration", "80s");
+          containerRef.current.style.setProperty("--animation-duration", "100s");
         }
 
         setStart(true);
@@ -66,15 +66,15 @@ export const InfiniteMovingCards = ({
       <ul
         ref={scrollerRef}
         className={cn(
-          "flex  min-w-full shrink-0 gap-4 py-4 w-max flex-nowrap",
-          start && "animate-scroll",
+          "flex min-w-full shrink-0 gap-4 py-4 w-max flex-nowrap",
+          start && "animate-scroll motion-reduce:animate-none",
           pauseOnHover && "hover:[animation-play-state:paused]"
         )}
       >
         {items.map((item) => (
           <li
             key={item.name}
-            className="w-[300px] bg-slate-800 max-w-full relative rounded-2xl border border-b-0 flex-shrink-0 border-hidden px-8 py-6 md:w-[450px]"
+            className="w-[280px] sm:w-[300px] bg-slate-800 max-w-full relative rounded-2xl border border-b-0 flex-shrink-0 border-hidden px-6 py-6 md:w-[450px] md:px-8"
             // style={{
             //   background: "linear-gradient(180deg, var(--slate-800), var(--slate-900))",
             // }}

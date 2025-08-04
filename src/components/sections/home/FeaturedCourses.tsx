@@ -27,7 +27,7 @@ const featuredCourses = [
     id: 2,
     title: 'Data Structures & Algorithms',
     slug: 'data-structures-algorithms',
-    description: 'Master the fundamentals of computer science with comprehensive DSA training.',
+    description: 'Master the fundamentals of computer science with comprehensive DSA training and real-world problem solving.',
     image: '/courses/dsa.jpg',
     instructor: 'Dr. Michael Chen',
     duration: '10 weeks', 
@@ -44,7 +44,7 @@ const featuredCourses = [
     id: 3,
     title: 'Machine Learning Fundamentals',
     slug: 'machine-learning-fundamentals',
-    description: 'Introduction to ML algorithms, Python, and practical AI applications.',
+    description: 'Introduction to ML algorithms, Python programming, and practical AI applications across real-world industries and projects.',
     image: '/courses/ml.jpg',
     instructor: 'Dr. Emily Rodriguez',
     duration: '14 weeks',
@@ -86,7 +86,7 @@ export default function FeaturedCourses() {
 
         {/* CTA */}
         <div className="text-center">
-          <Button size="lg" className="bg-teal-600 hover:bg-teal-700 text-white px-8 py-3 rounded-lg font-semibold">
+          <Button size="lg" className="bg-gradient-to-r from-teal-600 to-cyan-600 hover:from-teal-700 hover:to-cyan-700 text-white px-8 py-3 rounded-lg font-semibold transition-all duration-300">
             View All Courses
             <ArrowRight className="ml-2 w-5 h-5" />
           </Button>

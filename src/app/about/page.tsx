@@ -74,22 +74,29 @@ function AboutContent() {
   ];
 
   return (
-    <div className="min-h-screen bg-white dark:bg-black/[0.96] text-gray-900 dark:text-white antialiased bg-grid-black/[0.02] dark:bg-grid-white/[0.02] transition-colors duration-300">
+    <div className="min-h-screen bg-gradient-to-b from-gray-50 via-white to-gray-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 transition-colors duration-300">
+      <div className="relative">
       <Spotlight
-        className="-top-40 left-0 md:left-60 md:-top-20"
-        fill="teal"
+        className="hidden sm:block -top-40 left-0 md:left-60 md:-top-20"
+        fill="white"
+        id="about-spotlight-desktop"
+      />
+      <Spotlight
+        className="sm:hidden -top-20 -left-10 h-[60vh] w-[120vw]"
+        fill="white"
+        id="about-spotlight-mobile"
       />
       
       {/* Hero Section */}
       <section className="relative pt-20 pb-16">
         <div className="container mx-auto px-4">
           <div className="text-center max-w-4xl mx-auto">
-            <Badge className="mb-6 bg-teal-600 text-white">About CS Academy</Badge>
-            <h1 className="text-4xl md:text-6xl font-bold bg-clip-text text-transparent bg-gradient-to-b from-gray-900 to-gray-600 dark:from-neutral-50 dark:to-neutral-400 mb-6">
+            <Badge className="mb-6 bg-gradient-to-r from-teal-600 to-cyan-600 text-white">About CS Academy</Badge>
+            <h1 className="text-4xl md:text-6xl font-bold bg-clip-text text-transparent bg-gradient-to-b from-gray-900 to-gray-600 dark:from-white dark:to-gray-300 mb-6">
               Transforming Lives Through
               <span className="text-teal-600 dark:text-teal-400"> Technology Education</span>
             </h1>
-            <p className="text-xl text-gray-600 dark:text-neutral-300 mb-8 leading-relaxed">
+            <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 leading-relaxed">
               For over 9 years, CS Academy has been at the forefront of computer science education, 
               empowering students to build successful careers in technology through innovative learning experiences.
             </p>
@@ -103,11 +110,11 @@ function AboutContent() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {stats.map((stat, index) => (
               <div key={index} className="text-center">
-                <div className="inline-flex items-center justify-center w-16 h-16 bg-teal-600 dark:bg-teal-600 rounded-full mb-4">
+                <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-r from-teal-600 to-cyan-600 rounded-full mb-4">
                   <stat.icon className="w-8 h-8 text-white" />
                 </div>
                 <div className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-2">{stat.number}</div>
-                <div className="text-gray-600 dark:text-neutral-400">{stat.label}</div>
+                <div className="text-gray-600 dark:text-gray-400">{stat.label}</div>
               </div>
             ))}
           </div>
@@ -125,7 +132,7 @@ function AboutContent() {
               <div className="space-y-6">
                 <div>
                   <h3 className="text-xl font-semibold text-teal-600 dark:text-teal-400 mb-3">Mission</h3>
-                  <p className="text-gray-600 dark:text-neutral-300 leading-relaxed">
+                  <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
                     To provide accessible, high-quality computer science education that prepares students 
                     for successful careers in technology while fostering innovation, critical thinking, 
                     and lifelong learning.
@@ -133,7 +140,7 @@ function AboutContent() {
                 </div>
                 <div>
                   <h3 className="text-xl font-semibold text-teal-600 dark:text-teal-400 mb-3">Vision</h3>
-                  <p className="text-gray-600 dark:text-neutral-300 leading-relaxed">
+                  <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
                     To be the leading institution for technology education, recognized globally for 
                     excellence in teaching, innovation in curriculum, and success in producing 
                     industry-ready professionals.
@@ -156,11 +163,11 @@ function AboutContent() {
       </section>
 
       {/* Values */}
-      <section className="py-20 bg-gray-50 dark:bg-slate-900/30">
+      <section className="py-20 bg-gray-50 dark:bg-slate-900/50">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">Our Core Values</h2>
-            <p className="text-gray-600 dark:text-neutral-400 max-w-2xl mx-auto">
+            <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
               These principles guide everything we do and shape the learning experience for our students.
             </p>
           </div>
@@ -171,7 +178,7 @@ function AboutContent() {
                   <value.icon className="w-8 h-8 text-white" />
                 </div>
                 <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-4">{value.title}</h3>
-                <p className="text-gray-600 dark:text-neutral-400 leading-relaxed">{value.description}</p>
+                <p className="text-gray-600 dark:text-gray-400 leading-relaxed">{value.description}</p>
               </div>
             ))}
           </div>
@@ -179,11 +186,11 @@ function AboutContent() {
       </section>
 
       {/* Team */}
-      <section className="py-20 bg-gray-50 dark:bg-slate-900/30">
+      <section className="py-20">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">Meet Our Leadership</h2>
-            <p className="text-gray-600 dark:text-neutral-400 max-w-2xl mx-auto">
+            <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
               Our experienced team of educators and industry experts are dedicated to your success.
             </p>
           </div>
@@ -201,7 +208,7 @@ function AboutContent() {
                 </div>
                 <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">{member.name}</h3>
                 <p className="text-teal-600 dark:text-teal-400 mb-3">{member.role}</p>
-                <p className="text-gray-600 dark:text-neutral-400 text-sm leading-relaxed">{member.bio}</p>
+                <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">{member.bio}</p>
               </div>
             ))}
           </div>
@@ -209,26 +216,27 @@ function AboutContent() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20">
+      <section className="py-20 bg-gray-50 dark:bg-slate-900/50">
         <div className="container mx-auto px-4 text-center">
           <div className="max-w-3xl mx-auto">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-6">
               Ready to Start Your Journey?
             </h2>
-            <p className="text-xl text-gray-600 dark:text-neutral-300 mb-8">
+            <p className="text-xl text-gray-600 dark:text-gray-300 mb-8">
               Join thousands of successful graduates who have transformed their careers with CS Academy.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <button className="bg-gradient-to-r from-teal-600 to-cyan-600 text-white px-8 py-3 rounded-lg font-semibold hover:from-teal-500 hover:to-cyan-500 transition-all duration-300">
+              <button className="bg-gradient-to-r from-teal-600 to-cyan-600 text-white px-8 py-3 rounded-lg font-semibold hover:from-teal-700 hover:to-cyan-700 transition-all duration-300">
                 Explore Courses
               </button>
-              <button className="border border-teal-600 text-teal-600 dark:text-teal-400 px-8 py-3 rounded-lg font-semibold hover:bg-teal-600 hover:text-white transition-all duration-300">
+              <button className="border border-teal-600 text-teal-600 dark:text-teal-400 px-8 py-3 rounded-lg font-semibold hover:bg-gradient-to-r hover:from-teal-600 hover:to-cyan-600 hover:text-white transition-all duration-300">
                 Contact Us
               </button>
             </div>
           </div>
         </div>
       </section>
+      </div>
     </div>
   );
 }

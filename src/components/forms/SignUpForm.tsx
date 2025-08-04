@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { Button } from '@/components/ui/button';
+import { useAuth } from '@/contexts/AuthContext';
 
 export default function SignUpForm() {
   const [email, setEmail] = useState('');
@@ -10,6 +11,7 @@ export default function SignUpForm() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
+  const { signUp } = useAuth();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -18,15 +20,19 @@ export default function SignUpForm() {
     setSuccess('');
     
     try {
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      setSuccess('Account created successfully! (This is a demo)');
-      // Reset form
-      setEmail('');
-      setPassword('');
-      setFullName('');
-    } catch (_err) {
-      setError('Sign up failed. Please try again.');
+      const { error } = await signUp(email, password, { full_name: fullName });
+      
+      if (error) {
+        setError(error.message);
+      } else {
+        setSuccess('Account created successfully! Please check your email to verify your account.');
+        // Reset form
+        setEmail('');
+        setPassword('');
+        setFullName('');
+      }
+    } catch {
+      setError('An unexpected error occurred. Please try again.');
     } finally {
       setLoading(false);
     }

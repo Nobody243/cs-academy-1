@@ -4,7 +4,7 @@ import { EnhancedNavbar, Footer } from "@/components/layout";
 import ClientScripts from "@/components/providers/ClientScripts";
 import { ThemeProvider } from "@/contexts/ThemeContext";
 import { AuthProvider } from "@/contexts/AuthContext";
-import { FloatingThemeToggle } from "@/components/ui/FloatingThemeToggle";
+import FloatingThemeToggle from "@/components/ui/FloatingThemeToggle";
 import { SupabaseGuard } from "@/components/common";
 
 export const metadata: Metadata = {
@@ -112,9 +112,6 @@ export default function RootLayout({
             {/* Loading indicator for better UX */}
             <div id="loading-indicator" className="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-teal-500 to-blue-500 transform scale-x-0 transition-transform duration-300 z-50"></div>
             
-            {/* Floating Theme Toggle */}
-            <FloatingThemeToggle />
-            
             {/* Scroll to top button */}
             <button
               id="scroll-to-top"
@@ -126,6 +123,9 @@ export default function RootLayout({
               </svg>
             </button>
           </AuthProvider>
+          
+          {/* Floating Theme Toggle - needs to be inside ThemeProvider */}
+          <FloatingThemeToggle />
         </ThemeProvider>
       </body>
     </html>
