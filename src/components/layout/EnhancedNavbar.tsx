@@ -357,6 +357,13 @@ function EnhancedNavbar() {
                   <div className="absolute top-full right-0 mt-1 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
                     <div className="bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700 rounded-lg shadow-lg py-2 min-w-[160px] transform translate-y-1 group-hover:translate-y-0 transition-transform duration-200">
                       <Link 
+                        href="/profile"
+                        className="flex items-center px-4 py-2 text-sm text-gray-700 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-slate-800 transition-colors"
+                      >
+                        <User className="w-4 h-4 mr-3" />
+                        Profile
+                      </Link>
+                      <Link 
                         href="/dashboard"
                         className="flex items-center px-4 py-2 text-sm text-gray-700 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-slate-800 transition-colors"
                       >
@@ -478,6 +485,12 @@ function EnhancedNavbar() {
                   <div className="flex flex-col space-y-1 pt-4 border-t border-gray-200 dark:border-slate-800">
                     {isAuthenticated ? (
                       <>
+                        <Link href="/profile" onClick={() => setIsMobileMenuOpen(false)}>
+                          <Button variant="ghost" className="w-full justify-start text-gray-700 dark:text-slate-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-slate-800/50 text-sm">
+                            <User className="w-4 h-4 mr-3" />
+                            Profile
+                          </Button>
+                        </Link>
                         <Link href="/dashboard" onClick={() => setIsMobileMenuOpen(false)}>
                           <Button variant="ghost" className="w-full justify-start text-gray-700 dark:text-slate-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-slate-800/50 text-sm">
                             <Settings className="w-4 h-4 mr-3" />

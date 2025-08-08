@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
+import { EnrollmentsService } from '@/services/enrollmentsService';
 
 export async function POST(request: NextRequest) {
   try {
@@ -34,67 +35,37 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Check if course exists and is published
-    const { data: course, error: courseError } = await supabase
-      .from('courses')
-      .select('id, title, price, is_published')
-      .eq('id', course_id)
-      .eq('is_published', true)
-      .single();
-
-    if (courseError || !course) {
-      return NextResponse.json(
-        { 
-          error: 'Course Not Available',
-          message: 'This course is currently not available for enrollment.',
-          details: 'The course may have been removed or is not yet published.',
-          type: 'resource_error'
-        },
-        { status: 404 }
-      );
-    }
-
-    // Check if user is already enrolled
-    const { data: existingEnrollment } = await supabase
-      .from('enrollments')
-      .select('id')
-      .eq('student_id', user.id)
-      .eq('course_id', course_id)
-      .single();
-
-    if (existingEnrollment) {
-      return NextResponse.json(
-        { 
-          error: 'Already Enrolled',
-          message: 'Great news! You\'re already enrolled in this course.',
-          details: 'You can access your course materials from your dashboard.',
-          type: 'enrollment_exists'
-        },
-        { status: 409 }
-      );
-    }
-
-    // Create enrollment
-    const { data: enrollment, error } = await supabase
-      .from('enrollments')
-      .insert({
-        student_id: user.id,
-        course_id,
-        enrollment_date: new Date().toISOString(),
-        status: 'active'
-      })
-      .select(`
-        *,
-        course:courses(
-          id,
-          title,
-          description,
-          thumbnail_url
-        )
-      `)
-      .single();
+    // Use enhanced service for enrollment
+    const { data: enrollment, error } = await EnrollmentsService.enrollInCourse(user.id, course_id);
 
     if (error) {
+      // Handle specific error types from the service
+      const errorString = error instanceof Error ? error.message : String(error);
+      
+      if (errorString.includes('already enrolled')) {
+        return NextResponse.json(
+          { 
+            error: 'Already Enrolled',
+            message: 'Great news! You\'re already enrolled in this course.',
+            details: 'You can access your course materials from your dashboard.',
+            type: 'enrollment_exists'
+          },
+          { status: 409 }
+        );
+      }
+
+      if (errorString.includes('not found') || errorString.includes('not available')) {
+        return NextResponse.json(
+          { 
+            error: 'Course Not Available',
+            message: 'This course is currently not available for enrollment.',
+            details: 'The course may have been removed or is not yet published.',
+            type: 'resource_error'
+          },
+          { status: 404 }
+        );
+      }
+
       console.error('Error creating enrollment:', error);
       return NextResponse.json(
         { 
@@ -111,7 +82,7 @@ export async function POST(request: NextRequest) {
       success: true,
       enrollment,
       message: 'Welcome to the Course! 🎓',
-      details: `You've successfully enrolled in "${course.title}". Your learning journey starts now!`,
+      details: `You've successfully enrolled! Your learning journey starts now!`,
       next_steps: [
         'Access your course materials',
         'Join the course community',
@@ -156,31 +127,8 @@ export async function GET(request: NextRequest) {
     const { searchParams } = new URL(request.url);
     const status = searchParams.get('status');
 
-    let query = supabase
-      .from('enrollments')
-      .select(`
-        *,
-        course:courses(
-          id,
-          title,
-          description,
-          thumbnail_url,
-          level,
-          category,
-          instructor:profiles!courses_instructor_id_fkey(
-            full_name,
-            avatar_url
-          )
-        )
-      `)
-      .eq('student_id', user.id);
-
-    if (status) {
-      query = query.eq('status', status);
-    }
-
-    const { data: enrollments, error } = await query
-      .order('enrollment_date', { ascending: false });
+    // Use enhanced service for getting enrollments
+    const { data: enrollments, error } = await EnrollmentsService.getUserEnrollments(user.id);
 
     if (error) {
       console.error('Error fetching enrollments:', error);
@@ -195,16 +143,23 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    const message = enrollments.length === 0 
+    // Filter by status if provided
+    let filteredEnrollments = enrollments || [];
+    if (status) {
+      filteredEnrollments = filteredEnrollments.filter(e => e.status === status);
+    }
+
+    const message = filteredEnrollments.length === 0 
       ? 'No enrollments found. Ready to start your learning journey? 🚀'
-      : `You're enrolled in ${enrollments.length} amazing course${enrollments.length !== 1 ? 's' : ''}! 📚`;
+      : `You're enrolled in ${filteredEnrollments.length} amazing course${filteredEnrollments.length !== 1 ? 's' : ''}! 📚`;
 
     return NextResponse.json({ 
       success: true,
-      enrollments,
+      enrollments: filteredEnrollments,
       message,
-      total_count: enrollments.length,
-      active_courses: enrollments.filter(e => e.status === 'active').length,
+      total_count: filteredEnrollments.length,
+      active_courses: filteredEnrollments.filter(e => e.status === 'active').length,
+      applied_filter: status ? { status } : null,
       type: 'success'
     });
   } catch (error) {

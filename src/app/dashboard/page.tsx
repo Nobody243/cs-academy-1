@@ -125,7 +125,7 @@ export default function Dashboard() {
             <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
               Quick Actions
             </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <Button 
                 variant="outline"
                 className="justify-start"
@@ -136,23 +136,9 @@ export default function Dashboard() {
               <Button 
                 variant="outline"
                 className="justify-start"
-                onClick={() => router.push('/profile')}
-              >
-                Edit Profile
-              </Button>
-              <Button 
-                variant="outline"
-                className="justify-start"
                 onClick={() => router.push('/instructors')}
               >
                 View Instructors
-              </Button>
-              <Button 
-                variant="outline"
-                className="justify-start"
-                onClick={() => router.push('/about')}
-              >
-                About Us
               </Button>
             </div>
           </div>

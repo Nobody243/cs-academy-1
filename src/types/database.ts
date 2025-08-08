@@ -4,82 +4,131 @@
 export interface Database {
   public: {
     Tables: {
-      // Simple Users Profile Table
+      // Users Profile Table with Role Support
       profiles: {
         Row: {
           id: string;
           email: string;
           full_name: string | null;
+          role: 'student' | 'instructor' | 'admin';
+          bio: string | null;
+          avatar_url: string | null;
+          expertise: string[] | null;
           created_at: string;
+          updated_at: string;
         };
         Insert: {
           id: string;
           email: string;
           full_name?: string | null;
+          role?: 'student' | 'instructor' | 'admin';
+          bio?: string | null;
+          avatar_url?: string | null;
+          expertise?: string[] | null;
           created_at?: string;
+          updated_at?: string;
         };
         Update: {
           id?: string;
           email?: string;
           full_name?: string | null;
-          created_at?: string;
+          role?: 'student' | 'instructor' | 'admin';
+          bio?: string | null;
+          avatar_url?: string | null;
+          expertise?: string[] | null;
+          updated_at?: string;
         };
       };
-      // Courses Table
+      // Enhanced Courses Table
       courses: {
         Row: {
           id: string;
           title: string;
           description: string;
-          instructor: string;
+          instructor_id: string;
+          instructor_name: string;
           duration: string;
-          level: string;
+          level: 'beginner' | 'intermediate' | 'advanced';
           price: number;
+          category: string;
+          tags: string[] | null;
+          thumbnail_url: string | null;
+          is_published: boolean;
+          max_students: number | null;
+          rating: number | null;
+          total_lessons: number;
           created_at: string;
+          updated_at: string;
         };
         Insert: {
           id?: string;
           title: string;
           description: string;
-          instructor: string;
+          instructor_id: string;
+          instructor_name: string;
           duration: string;
-          level: string;
+          level: 'beginner' | 'intermediate' | 'advanced';
           price: number;
+          category: string;
+          tags?: string[] | null;
+          thumbnail_url?: string | null;
+          is_published?: boolean;
+          max_students?: number | null;
+          rating?: number | null;
+          total_lessons?: number;
           created_at?: string;
+          updated_at?: string;
         };
         Update: {
           id?: string;
           title?: string;
           description?: string;
-          instructor?: string;
+          instructor_id?: string;
+          instructor_name?: string;
           duration?: string;
-          level?: string;
+          level?: 'beginner' | 'intermediate' | 'advanced';
           price?: number;
-          created_at?: string;
+          category?: string;
+          tags?: string[] | null;
+          thumbnail_url?: string | null;
+          is_published?: boolean;
+          max_students?: number | null;
+          rating?: number | null;
+          total_lessons?: number;
+          updated_at?: string;
         };
       };
-      // User Enrollments Table
+      // Enhanced User Enrollments Table
       enrollments: {
         Row: {
           id: string;
           user_id: string;
           course_id: string;
-          enrolled_at: string;
+          status: 'active' | 'completed' | 'paused' | 'cancelled';
           progress: number;
+          enrolled_at: string;
+          completed_at: string | null;
+          last_accessed: string | null;
         };
         Insert: {
           id?: string;
           user_id: string;
           course_id: string;
-          enrolled_at?: string;
+          status?: 'active' | 'completed' | 'paused' | 'cancelled';
           progress?: number;
+          enrolled_at?: string;
+          completed_at?: string | null;
+          last_accessed?: string | null;
         };
         Update: {
           id?: string;
           user_id?: string;
           course_id?: string;
-          enrolled_at?: string;
+          status?: 'active' | 'completed' | 'paused' | 'cancelled';
           progress?: number;
+          enrolled_at?: string;
+          completed_at?: string | null;
+          last_accessed?: string | null;
         };
       };
     };

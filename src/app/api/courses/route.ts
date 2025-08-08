@@ -1,16 +1,44 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
 
+interface CourseFilters {
+  category?: string;
+  level?: string;
+  instructor?: string;
+  featured?: boolean;
+  search?: string;
+  minPrice?: number;
+  maxPrice?: number;
+  limit?: number;
+}
+
 export async function GET(request: NextRequest) {
   try {
     const supabase = await createClient();
     const { searchParams } = new URL(request.url);
     
-    // Optional filters
+    // Build filter object from search parameters
+    const filters: CourseFilters = {};
+    
     const category = searchParams.get('category');
+    const level = searchParams.get('level');
+    const instructor = searchParams.get('instructor');
     const featured = searchParams.get('featured');
+    const search = searchParams.get('search');
+    const minPrice = searchParams.get('minPrice');
+    const maxPrice = searchParams.get('maxPrice');
     const limit = searchParams.get('limit');
 
+    if (category) filters.category = category;
+    if (level) filters.level = level;
+    if (instructor) filters.instructor = instructor;
+    if (featured === 'true') filters.featured = true;
+    if (search) filters.search = search;
+    if (minPrice) filters.minPrice = parseFloat(minPrice);
+    if (maxPrice) filters.maxPrice = parseFloat(maxPrice);
+    if (limit) filters.limit = parseInt(limit);
+
+    // Build dynamic query
     let query = supabase
       .from('courses')
       .select(`
@@ -26,16 +54,36 @@ export async function GET(request: NextRequest) {
       .eq('is_published', true);
 
     // Apply filters
-    if (category) {
-      query = query.eq('category', category);
+    if (filters.category) {
+      query = query.eq('category', filters.category);
     }
     
-    if (featured === 'true') {
+    if (filters.level) {
+      query = query.eq('level', filters.level);
+    }
+    
+    if (filters.instructor) {
+      query = query.eq('instructor_id', filters.instructor);
+    }
+    
+    if (filters.featured) {
       query = query.eq('is_featured', true);
     }
+    
+    if (filters.search) {
+      query = query.or(`title.ilike.%${filters.search}%,description.ilike.%${filters.search}%`);
+    }
+    
+    if (filters.minPrice !== undefined) {
+      query = query.gte('price', filters.minPrice);
+    }
+    
+    if (filters.maxPrice !== undefined) {
+      query = query.lte('price', filters.maxPrice);
+    }
 
-    if (limit) {
-      query = query.limit(parseInt(limit));
+    if (filters.limit) {
+      query = query.limit(filters.limit);
     }
 
     const { data: courses, error } = await query.order('created_at', { ascending: false });
@@ -55,11 +103,12 @@ export async function GET(request: NextRequest) {
 
     return NextResponse.json({ 
       success: true,
-      courses,
-      message: courses.length > 0 ? 
-        `Found ${courses.length} amazing course${courses.length !== 1 ? 's' : ''} for you! 📚` : 
+      courses: courses || [],
+      message: (courses?.length || 0) > 0 ? 
+        `Found ${courses?.length} amazing course${courses?.length !== 1 ? 's' : ''} for you! 📚` : 
         'No courses found matching your criteria.',
-      total_count: courses.length,
+      total_count: courses?.length || 0,
+      applied_filters: filters,
       type: 'success'
     });
   } catch (error) {
@@ -130,22 +179,24 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    const courseData = {
+      title,
+      description,
+      category,
+      level,
+      price: price || 0,
+      duration_weeks: duration_weeks || 1,
+      thumbnail_url,
+      is_featured,
+      syllabus,
+      requirements,
+      instructor_id: user.id,
+      is_published: false // Default to unpublished
+    };
+
     const { data: course, error } = await supabase
       .from('courses')
-      .insert({
-        title,
-        description,
-        category,
-        level,
-        price: price || 0,
-        duration_weeks: duration_weeks || 1,
-        thumbnail_url,
-        is_featured,
-        syllabus,
-        requirements,
-        instructor_id: user.id,
-        is_published: false // Default to unpublished
-      })
+      .insert(courseData)
       .select()
       .single();
 

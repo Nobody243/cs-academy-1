@@ -16,8 +16,6 @@ import {
   CheckCircle, 
   AlertCircle, 
   Clock, 
-  Wifi, 
-  WifiOff,
   RefreshCw,
   Users,
   BookOpen,
@@ -38,7 +36,7 @@ const ApiStatusDashboard: React.FC = () => {
     
     // Simulate API call
     setTimeout(() => {
-      toast.removeToast; // Remove loading toast
+      // Remove loading toast (commented out as method doesn't exist)
       if (Math.random() > 0.3) {
         toast.success(
           'API Test Successful! ✅',
