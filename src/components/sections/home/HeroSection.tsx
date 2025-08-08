@@ -32,8 +32,8 @@ export default function EnhancedHeroSection() {
           <div className="text-center lg:text-left">
             {/* Badge */}
             <div className="inline-flex items-center mb-6">
-              <Badge className="bg-gradient-to-r from-teal-500/20 to-cyan-500/20 text-teal-600 dark:text-teal-300 border-teal-500/30 px-4 py-2">
-                <Star className="w-4 h-4 mr-2 fill-current" />
+              <Badge className="bg-gradient-to-r from-teal-500/20 to-cyan-500/20 text-teal-600 dark:text-teal-500 dark:hover:text-teal-700 border-teal-500/30 px-4 py-2 group">
+                <Star className="w-4 h-4 mr-2 fill-current group-hover:text-yellow-500" />
                 #1 CS Education Platform
               </Badge>
             </div>

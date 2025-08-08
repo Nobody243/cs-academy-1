@@ -348,3 +348,60 @@ div::-webkit-scrollbar {
     animation-duration: 60s !important;
   }
 }
+
+/* Underline component animations */
+@keyframes expandWidth {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-expandWidth {
+  transform-origin: left;
+  animation: expandWidth 0.8s ease-out forwards;
+}
+
+/* Navbar hover underline animations */
+.nav-link-underline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 8px 12px;
+  box-sizing: border-box;
+}
+
+.nav-link-underline::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #14b8a6, #06b6d4);
+  transition: width 0.3s ease-in-out;
+  border-radius: 1px;
+}
+
+.nav-link-underline:hover::after {
+  width: calc(100% - 24px);
+}
+
+/* Ensure consistent navigation menu styling */
+[data-radix-navigation-menu-trigger] {
+  min-height: 40px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* Override any conflicting styles for navigation items */
+.nav-link-underline[data-state="open"]::after,
+.nav-link-underline[data-state="closed"]::after {
+  transition: width 0.3s ease-in-out;
+}

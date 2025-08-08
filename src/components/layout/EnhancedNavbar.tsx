@@ -14,7 +14,6 @@ import {
   NavigationMenuLink,
   NavigationMenuList,
   NavigationMenuTrigger,
-  navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -192,7 +191,7 @@ function EnhancedNavbar() {
               <NavigationMenuList>
                 {/* Courses Mega Menu */}
                 <NavigationMenuItem>
-                  <NavigationMenuTrigger className="bg-transparent hover:bg-gray-200/50 dark:hover:bg-slate-800/50 text-gray-800 dark:text-slate-300 hover:text-gray-900 dark:hover:text-white text-sm">
+                  <NavigationMenuTrigger className="bg-transparent hover:bg-gray-200/50 dark:hover:bg-slate-800/50 text-gray-800 dark:text-slate-300 hover:text-gray-900 dark:hover:text-white text-sm nav-link-underline h-10 px-3">
                     <Code className="w-4 h-4 mr-2" />
                     Courses
                   </NavigationMenuTrigger>
@@ -251,7 +250,7 @@ function EnhancedNavbar() {
 
                 {/* Resources */}
                 <NavigationMenuItem>
-                  <NavigationMenuTrigger className="bg-transparent hover:bg-gray-200/50 dark:hover:bg-slate-800/50 text-gray-800 dark:text-slate-300 hover:text-gray-900 dark:hover:text-white text-sm">
+                  <NavigationMenuTrigger className="bg-transparent hover:bg-gray-200/50 dark:hover:bg-slate-800/50 text-gray-800 dark:text-slate-300 hover:text-gray-900 dark:hover:text-white text-sm nav-link-underline h-10 px-3">
                     <BookOpen className="w-4 h-4 mr-2" />
                     Resources
                   </NavigationMenuTrigger>
@@ -290,7 +289,7 @@ function EnhancedNavbar() {
                     <Link 
                       href="/instructors" 
                       onClick={(e) => handleNavClick('/instructors', e)}
-                      className={cn(navigationMenuTriggerStyle(), "bg-transparent hover:bg-gray-200/50 dark:hover:bg-slate-800/50 text-gray-800 dark:text-slate-300 hover:text-gray-900 dark:hover:text-white text-sm")}
+                      className="bg-transparent hover:bg-gray-200/50 dark:hover:bg-slate-800/50 text-gray-800 dark:text-slate-300 hover:text-gray-900 dark:hover:text-white text-sm nav-link-underline h-10 px-3 rounded-md font-medium transition-colors focus:bg-accent focus:text-accent-foreground data-[active]:bg-accent/50 data-[state=open]:bg-accent/50 inline-flex items-center justify-center whitespace-nowrap disabled:pointer-events-none disabled:opacity-50"
                     >
                       <Users className="w-4 h-4 mr-2" />
                       Instructors
@@ -303,7 +302,7 @@ function EnhancedNavbar() {
                     <Link 
                       href="/about" 
                       onClick={(e) => handleNavClick('/about', e)}
-                      className={cn(navigationMenuTriggerStyle(), "bg-transparent hover:bg-gray-200/50 dark:hover:bg-slate-800/50 text-gray-800 dark:text-slate-300 hover:text-gray-900 dark:hover:text-white text-sm")}
+                      className="bg-transparent hover:bg-gray-200/50 dark:hover:bg-slate-800/50 text-gray-800 dark:text-slate-300 hover:text-gray-900 dark:hover:text-white text-sm nav-link-underline h-10 px-3 rounded-md font-medium transition-colors focus:bg-accent focus:text-accent-foreground data-[active]:bg-accent/50 data-[state=open]:bg-accent/50 inline-flex items-center justify-center whitespace-nowrap disabled:pointer-events-none disabled:opacity-50"
                     >
                       About
                     </Link>
@@ -315,7 +314,7 @@ function EnhancedNavbar() {
                     <Link 
                       href="/contact" 
                       onClick={(e) => handleNavClick('/contact', e)}
-                      className={cn(navigationMenuTriggerStyle(), "bg-transparent hover:bg-gray-200/50 dark:hover:bg-slate-800/50 text-gray-800 dark:text-slate-300 hover:text-gray-900 dark:hover:text-white text-sm")}
+                      className="bg-transparent hover:bg-gray-200/50 dark:hover:bg-slate-800/50 text-gray-800 dark:text-slate-300 hover:text-gray-900 dark:hover:text-white text-sm nav-link-underline h-10 px-3 rounded-md font-medium transition-colors focus:bg-accent focus:text-accent-foreground data-[active]:bg-accent/50 data-[state=open]:bg-accent/50 inline-flex items-center justify-center whitespace-nowrap disabled:pointer-events-none disabled:opacity-50"
                     >
                       <Mail className="w-4 h-4 mr-2" />
                       Contact
@@ -431,14 +430,14 @@ function EnhancedNavbar() {
                   <nav className="flex flex-col space-y-1">
                     <Link 
                       href="/" 
-                      className="flex items-center space-x-3 text-gray-700 dark:text-slate-300 hover:text-gray-900 dark:hover:text-white transition-colors p-3 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800/50"
+                      className="flex items-center space-x-3 text-gray-700 dark:text-slate-300 hover:text-gray-900 dark:hover:text-white transition-colors p-3 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800/50 nav-link-underline"
                       onClick={() => setIsMobileMenuOpen(false)}
                     >
                       <span className="text-sm font-medium">Home</span>
                     </Link>
                     <Link 
                       href="/courses" 
-                      className="flex items-center space-x-3 text-gray-700 dark:text-slate-300 hover:text-gray-900 dark:hover:text-white transition-colors p-3 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800/50"
+                      className="flex items-center space-x-3 text-gray-700 dark:text-slate-300 hover:text-gray-900 dark:hover:text-white transition-colors p-3 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800/50 nav-link-underline"
                       onClick={() => setIsMobileMenuOpen(false)}
                     >
                       <Code className="w-4 h-4" />
@@ -446,7 +445,7 @@ function EnhancedNavbar() {
                     </Link>
                     <Link 
                       href="/instructors" 
-                      className="flex items-center space-x-3 text-gray-700 dark:text-slate-300 hover:text-gray-900 dark:hover:text-white transition-colors p-3 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800/50"
+                      className="flex items-center space-x-3 text-gray-700 dark:text-slate-300 hover:text-gray-900 dark:hover:text-white transition-colors p-3 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800/50 nav-link-underline"
                       onClick={() => setIsMobileMenuOpen(false)}
                     >
                       <Users className="w-4 h-4" />
@@ -454,14 +453,14 @@ function EnhancedNavbar() {
                     </Link>
                     <Link 
                       href="/about" 
-                      className="flex items-center space-x-3 text-gray-700 dark:text-slate-300 hover:text-gray-900 dark:hover:text-white transition-colors p-3 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800/50"
+                      className="flex items-center space-x-3 text-gray-700 dark:text-slate-300 hover:text-gray-900 dark:hover:text-white transition-colors p-3 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800/50 nav-link-underline"
                       onClick={() => setIsMobileMenuOpen(false)}
                     >
                       <span className="text-sm font-medium">About</span>
                     </Link>
                     <Link 
                       href="/contact" 
-                      className="flex items-center space-x-3 text-gray-700 dark:text-slate-300 hover:text-gray-900 dark:hover:text-white transition-colors p-3 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800/50"
+                      className="flex items-center space-x-3 text-gray-700 dark:text-slate-300 hover:text-gray-900 dark:hover:text-white transition-colors p-3 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800/50 nav-link-underline"
                       onClick={() => setIsMobileMenuOpen(false)}
                     >
                       <Mail className="w-4 h-4" />

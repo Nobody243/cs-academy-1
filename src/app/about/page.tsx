@@ -76,25 +76,25 @@ function AboutContent() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-gray-50 via-white to-gray-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 transition-colors duration-300">
       <div className="relative">
-      <Spotlight
-        className="hidden sm:block -top-40 left-0 md:left-60 md:-top-20"
-        fill="white"
-        id="about-spotlight-desktop"
-      />
-      <Spotlight
-        className="sm:hidden -top-20 -left-10 h-[60vh] w-[120vw]"
-        fill="white"
-        id="about-spotlight-mobile"
-      />
+        <Spotlight
+          className="hidden sm:block -top-40 left-0 md:left-60 md:-top-20"
+          fill="white"
+          id="about-spotlight-desktop"
+        />
+        <Spotlight
+          className="sm:hidden -top-20 -left-10 h-[60vh] w-[120vw]"
+          fill="white"
+          id="about-spotlight-mobile"
+        />
       
-      {/* Hero Section */}
-      <section className="relative pt-20 pb-16">
-        <div className="container mx-auto px-4">
+        {/* Hero Section */}
+        <section className="relative pt-20 pb-16 bg-gradient-to-br from-teal-50 via-cyan-50 to-blue-50 dark:bg-gradient-to-br dark:from-slate-900 dark:via-slate-800 dark:to-slate-900">
+          <div className="container mx-auto px-4">
           <div className="text-center max-w-4xl mx-auto">
-            <Badge className="mb-6 bg-gradient-to-r from-teal-600 to-cyan-600 text-white">About CS Academy</Badge>
-            <h1 className="text-4xl md:text-6xl font-bold bg-clip-text text-transparent bg-gradient-to-b from-gray-900 to-gray-600 dark:from-white dark:to-gray-300 mb-6">
+            <Badge className="mb-6 bg-gradient-to-r from-teal-500/20 to-cyan-500/20 text-teal-600 dark:text-teal-400 border-teal-500/30">About CS Academy</Badge>
+            <h1 className="text-4xl md:text-6xl font-bold text-gray-900 dark:text-white mb-6">
               Transforming Lives Through
-              <span className="text-teal-600 dark:text-teal-400"> Technology Education</span>
+              <span className="block bg-gradient-to-r from-teal-400 via-cyan-400 to-blue-400 bg-clip-text text-transparent"> Technology Education</span>
             </h1>
             <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 leading-relaxed">
               For over 9 years, CS Academy has been at the forefront of computer science education, 
@@ -105,7 +105,7 @@ function AboutContent() {
       </section>
 
       {/* Stats Section */}
-      <section className="py-16 bg-gray-50 dark:bg-slate-900/50">
+      <section className="py-16 bg-white dark:bg-slate-900/50">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {stats.map((stat, index) => (
@@ -122,7 +122,7 @@ function AboutContent() {
       </section>
 
       {/* Mission & Vision */}
-      <section className="py-20">
+      <section className="py-20 bg-gradient-to-br from-gray-50/30 via-teal-50/20 to-cyan-50/30 dark:bg-gradient-to-br dark:from-slate-800/30 dark:via-slate-900/20 dark:to-slate-800/30">
         <div className="container mx-auto px-4">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div>
@@ -156,15 +156,17 @@ function AboutContent() {
                 height={400}
                 className="rounded-xl shadow-2xl"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent rounded-xl"></div>
+              <div className="absolute inset-0 bg-gradient-to-t from-blue-900/50 to-transparent rounded-xl"></div>
             </div>
           </div>
         </div>
       </section>
 
       {/* Values */}
-      <section className="py-20 bg-gray-50 dark:bg-slate-900/50">
+      <section className="py-20 bg-white dark:bg-slate-900/50">
+      
         <div className="container mx-auto px-4">
+          
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">Our Core Values</h2>
             <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
@@ -186,7 +188,7 @@ function AboutContent() {
       </section>
 
       {/* Team */}
-      <section className="py-20">
+      <section className="py-20 bg-gradient-to-br from-gray-50/30 via-teal-50/20 to-cyan-50/30 dark:bg-gradient-to-br dark:from-slate-800/30 dark:via-slate-900/20 dark:to-slate-800/30">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">Meet Our Leadership</h2>
@@ -216,7 +218,7 @@ function AboutContent() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 bg-gray-50 dark:bg-slate-900/50">
+      <section className="py-20 bg-gradient-to-br from-teal-50 via-cyan-50 to-blue-50 dark:bg-gradient-to-br dark:from-slate-900 dark:via-slate-800 dark:to-slate-900">
         <div className="container mx-auto px-4 text-center">
           <div className="max-w-3xl mx-auto">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-6">
@@ -226,7 +228,7 @@ function AboutContent() {
               Join thousands of successful graduates who have transformed their careers with CS Academy.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <button className="bg-gradient-to-r from-teal-600 to-cyan-600 text-white px-8 py-3 rounded-lg font-semibold hover:from-teal-700 hover:to-cyan-700 transition-all duration-300">
+              <button className="bg-gradient-to-r from-teal-600 to-cyan-600 text-white px-8 py-3 rounded-lg font-semibold hover:from-teal-700 hover:to-cyan-700 transition-all duration-300 shadow-lg">
                 Explore Courses
               </button>
               <button className="border border-teal-600 text-teal-600 dark:text-teal-400 px-8 py-3 rounded-lg font-semibold hover:bg-gradient-to-r hover:from-teal-600 hover:to-cyan-600 hover:text-white transition-all duration-300">

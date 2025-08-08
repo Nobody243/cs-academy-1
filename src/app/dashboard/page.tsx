@@ -47,22 +47,25 @@ export default function Dashboard() {
       <div className="container mx-auto px-4 py-8">
         <div className="max-w-4xl mx-auto">
           {/* Header */}
-          <div className="flex justify-between items-center mb-8">
-            <div>
-              <h1 className="text-3xl font-bold text-gray-900 dark:text-white">
-                Welcome back, {profile?.full_name || user.email?.split('@')[0]}!
-              </h1>
-              <p className="text-gray-600 dark:text-gray-400 mt-2">
-                Here&apos;s your learning dashboard
-              </p>
+          <div className="relative mb-8">
+            <div className="absolute inset-0 bg-gradient-to-r from-teal-600/20 to-blue-600/20 rounded-lg"></div>
+            <div className="relative flex justify-between items-center p-6">
+              <div>
+                <h1 className="text-3xl font-bold text-gray-900 dark:text-white">
+                  Welcome back, {profile?.full_name || user.email?.split('@')[0]}!
+                </h1>
+                <p className="text-gray-600 dark:text-gray-400 mt-2">
+                  Here&apos;s your learning dashboard
+                </p>
+              </div>
+              <Button 
+                onClick={handleSignOut}
+                variant="outline"
+                className="border-emerald-300 text-emerald-700 hover:bg-emerald-50 dark:border-emerald-600 dark:text-emerald-300 dark:hover:bg-emerald-900/20"
+              >
+                Sign Out
+              </Button>
             </div>
-            <Button 
-              onClick={handleSignOut}
-              variant="outline"
-              className="border-emerald-300 text-emerald-700 hover:bg-emerald-50 dark:border-emerald-600 dark:text-emerald-300 dark:hover:bg-emerald-900/20"
-            >
-              Sign Out
-            </Button>
           </div>
 
           {/* Dashboard Content */}
@@ -89,14 +92,14 @@ export default function Dashboard() {
 
             {/* Courses Card */}
             <div className="bg-white dark:bg-slate-800 rounded-xl shadow-lg p-6">
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
+              <h3 className="text-lg font-semibold bg-gradient-to-r from-blue-800 to-indigo-800 bg-clip-text text-transparent mb-4">
                 My Courses
               </h3>
               <p className="text-gray-600 dark:text-gray-400 text-sm">
                 You haven&apos;t enrolled in any courses yet.
               </p>
               <Button 
-                className="mt-4 w-full bg-gradient-to-r from-emerald-500 to-cyan-600 hover:from-emerald-600 hover:to-cyan-700 text-white"
+                className="mt-4 w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white shadow-lg"
                 onClick={() => router.push('/courses')}
               >
                 Browse Courses
@@ -105,11 +108,11 @@ export default function Dashboard() {
 
             {/* Progress Card */}
             <div className="bg-white dark:bg-slate-800 rounded-xl shadow-lg p-6">
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
+              <h3 className="text-lg font-semibold bg-gradient-to-r from-blue-800 to-indigo-800 bg-clip-text text-transparent mb-4">
                 Learning Progress
               </h3>
               <div className="text-center">
-                <div className="text-3xl font-bold text-emerald-600 dark:text-emerald-400">0%</div>
+                <div className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">0%</div>
                 <p className="text-sm text-gray-600 dark:text-gray-400 mt-2">
                   Overall completion
                 </p>

@@ -94,10 +94,10 @@ export default function ContactPage() {
     <ProtectedRoute>
       <div className="min-h-screen bg-gradient-to-b from-gray-50 via-white to-gray-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 transition-colors duration-300">
         <div className="relative">
-        <Spotlight
-          className="hidden sm:block -top-60 -left-40 md:-left-20 md:-top-40"
-          fill="white"
-          id="contact-spotlight-desktop"
+          <Spotlight
+            className="hidden sm:block -top-60 -left-40 md:-left-20 md:-top-40"
+            fill="white"
+            id="contact-spotlight-desktop"
         />
         <Spotlight
           className="sm:hidden -top-20 -left-10 h-[60vh] w-[120vw]"
@@ -176,7 +176,7 @@ export default function ContactPage() {
                 Find answers to common questions about our programs and admissions process.
               </p>
             </div>
-            <div className="max-w-4xl mx-auto">
+            <div>
                 <div className="grid gap-8 sm:grid-cols-1 xl:grid-cols-2">
                 {faqs.map((faq, index) => (
                   <div key={index} className="bg-white dark:bg-slate-800/50 p-6 rounded-xl border border-gray-200 dark:border-slate-700">

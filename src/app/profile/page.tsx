@@ -66,20 +66,23 @@ export default function Profile() {
       <div className="container mx-auto px-4 py-8">
         <div className="max-w-2xl mx-auto">
           {/* Header */}
-          <div className="mb-8">
-            <Button 
-              variant="outline"
-              onClick={() => router.back()}
-              className="mb-4"
-            >
-              ← Back
-            </Button>
-            <h1 className="text-3xl font-bold text-gray-900 dark:text-white">
-              Profile Settings
-            </h1>
-            <p className="text-gray-600 dark:text-gray-400 mt-2">
-              Manage your account information
-            </p>
+          <div className="relative mb-8">
+            <div className="absolute inset-0 bg-gradient-to-r from-teal-600/20 to-blue-600/20 rounded-lg"></div>
+            <div className="relative p-6">
+              <Button 
+                variant="outline"
+                onClick={() => router.back()}
+                className="mb-4"
+              >
+                ← Back
+              </Button>
+              <h1 className="text-3xl font-bold text-gray-900 dark:text-white">
+                Profile Settings
+              </h1>
+              <p className="text-gray-600 dark:text-gray-400 mt-2">
+                Manage your account information
+              </p>
+            </div>
           </div>
 
           {/* Profile Form */}
