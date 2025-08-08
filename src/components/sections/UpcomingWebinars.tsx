@@ -66,7 +66,7 @@ function UpcomingWebinars() {
       <div className="mt-16 text-center">
         <Link
           href="/courses"
-          className="inline-block px-6 py-3 rounded-lg border border-teal-500 bg-transparent text-teal-700 dark:text-teal-400 font-semibold hover:bg-teal-500 hover:text-white focus:outline-none focus:ring-2 focus:ring-teal-400 transition-all duration-200"
+          className="inline-block px-6 py-3 rounded-lg border border-teal-500 bg-transparent text-teal-700 dark:text-teal-400 font-semibold hover:bg-teal-500 hover:text-white dark:hover:text-white focus:outline-none focus:ring-2 focus:ring-teal-400 transition-all duration-200"
         >
           View All Webinars
         </Link>

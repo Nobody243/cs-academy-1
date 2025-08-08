@@ -177,7 +177,7 @@ export default function ContactPage() {
               </p>
             </div>
             <div className="max-w-4xl mx-auto">
-              <div className="grid gap-6">
+                <div className="grid gap-8 sm:grid-cols-1 xl:grid-cols-2">
                 {faqs.map((faq, index) => (
                   <div key={index} className="bg-white dark:bg-slate-800/50 p-6 rounded-xl border border-gray-200 dark:border-slate-700">
                     <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-3 flex items-center gap-2">

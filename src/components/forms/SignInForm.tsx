@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/contexts/AuthContext';
+import Link from 'next/link';
 
 export default function SignInForm() {
   const [email, setEmail] = useState('');
@@ -81,6 +82,13 @@ export default function SignInForm() {
       >
         {loading ? 'Signing In...' : 'Sign In'}
       </Button>
+      
+      {/* Sign Up Button */}
+      <Link href="/auth/signup">
+        <Button className="mt-4 w-full bg-gradient-to-r from-emerald-600 to-cyan-600 hover:from-emerald-700 hover:to-cyan-700 text-white transform hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl">
+          Sign Up
+        </Button>
+      </Link>
     </form>
   );
 }

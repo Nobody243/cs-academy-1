@@ -384,13 +384,7 @@ function EnhancedNavbar() {
                   </Button>
                 </Link>
                 
-                {/* Sign Up Button */}
-                <Link href="/auth/signup">
-                  <Button className="bg-gradient-to-r from-teal-500 to-cyan-600 hover:from-teal-600 hover:to-cyan-700 text-white font-medium px-3 lg:px-6 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 text-sm">
-                    <GraduationCap className="w-4 h-4 mr-1 lg:mr-2" />
-                    Sign Up
-                  </Button>
-                </Link>
+               
               </>
             )}
 
