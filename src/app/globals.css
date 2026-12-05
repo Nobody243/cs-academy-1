@@ -121,7 +121,8 @@
     font-stretch: 66%;
     font-weight: 800;
     letter-spacing: -0.025em;
-    line-height: 0.9;
+    /* Loose enough that a highlighted line never touches the one above. */
+    line-height: 0.97;
   }
 
   .font-display {
@@ -130,17 +131,16 @@
     letter-spacing: -0.012em;
   }
 
-  /* Highlighter stroke behind a word or phrase. */
+  /* Highlighter stroke behind a word or phrase. It runs from just above the
+     capitals to below the descenders, so no letter is ever left outside it. */
   .mark {
     color: hsl(var(--highlight-foreground));
     background: linear-gradient(
       to bottom,
-      transparent 14%,
-      hsl(var(--highlight)) 14%,
-      hsl(var(--highlight)) 90%,
-      transparent 90%
+      transparent 9%,
+      hsl(var(--highlight)) 9%
     );
-    padding-inline: 0.14em;
+    padding: 0 0.14em 0.03em;
     margin-inline: -0.06em;
     border-radius: 0.08em;
     -webkit-box-decoration-break: clone;

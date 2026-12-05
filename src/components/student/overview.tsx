@@ -58,13 +58,13 @@ export function StudentOverview() {
           }}
         />
       ) : statsLoading ? (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           {Array.from({ length: 4 }, (_, i) => (
             <Skeleton key={i} className="h-32" />
           ))}
         </div>
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           <StatCard
             label="Active courses"
             value={active.length}
@@ -154,7 +154,7 @@ export function StudentOverview() {
         </QueryBoundary>
       </section>
 
-      <div className="mt-10 grid gap-8 lg:grid-cols-2">
+      <div className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-2 lg:gap-8">
         <Card className="shadow-none">
           <CardHeader className="flex-row items-center justify-between space-y-0">
             <CardTitle className="text-base">Due next</CardTitle>

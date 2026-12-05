@@ -43,7 +43,7 @@ export function TeacherOverview() {
       <QueryBoundary
         query={courses}
         skeleton={
-          <div className="grid gap-4 sm:grid-cols-3">
+          <div className="grid gap-3 sm:grid-cols-3 sm:gap-4">
             {Array.from({ length: 3 }, (_, i) => (
               <Skeleton key={i} className="h-32" />
             ))}
@@ -51,7 +51,7 @@ export function TeacherOverview() {
         }
       >
         {(items) => (
-          <div className="grid gap-4 sm:grid-cols-3">
+          <div className="grid gap-3 sm:grid-cols-3 sm:gap-4">
             <StatCard
               label="Students"
               value={items.reduce((n, c) => n + c.studentCount, 0)}
@@ -74,7 +74,7 @@ export function TeacherOverview() {
         )}
       </QueryBoundary>
 
-      <div className="mt-10 grid gap-8 lg:grid-cols-2">
+      <div className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-2 lg:gap-8">
         <Card className="shadow-none">
           <CardHeader className="flex-row items-center justify-between space-y-0">
             <CardTitle className="text-base">Needs grading</CardTitle>

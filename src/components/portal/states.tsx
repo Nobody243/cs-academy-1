@@ -40,12 +40,12 @@ export function StatCard({
 }) {
   return (
     <Card className="shadow-none">
-      <CardContent className="p-5">
-        <div className="flex items-center justify-between">
-          <p className="eyebrow">{label}</p>
-          {Icon && <Icon aria-hidden className="size-4 text-muted-foreground" />}
+      <CardContent className="p-4 sm:p-5">
+        <div className="flex items-start justify-between gap-2">
+          <p className="eyebrow !text-[11px] sm:!text-xs">{label}</p>
+          {Icon && <Icon aria-hidden className="size-4 shrink-0 text-muted-foreground" />}
         </div>
-        <p className="mt-3 font-display text-5xl leading-none">{value}</p>
+        <p className="mt-3 font-display text-4xl leading-none sm:text-5xl">{value}</p>
         {hint && <p className="mt-2 text-xs text-muted-foreground">{hint}</p>}
       </CardContent>
     </Card>

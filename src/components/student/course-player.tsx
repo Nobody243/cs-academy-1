@@ -112,7 +112,7 @@ function Player({ data }: { data: PlayerData }) {
         </div>
       </div>
 
-      <div className="grid gap-8 lg:grid-cols-[1fr_20rem]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <article className="min-w-0">
           <div className="bg-grid grid aspect-video place-items-center rounded-lg border bg-card">
             <div className="max-w-xs px-6 text-center">
@@ -222,7 +222,7 @@ export function CoursePlayer({ slug }: { slug: string }) {
       skeleton={
         <div className="space-y-6" aria-busy="true" aria-label="Loading course">
           <Skeleton className="h-24 w-2/3" />
-          <div className="grid gap-8 lg:grid-cols-[1fr_20rem]">
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
             <Skeleton className="aspect-video w-full" />
             <Skeleton className="h-96 w-full" />
           </div>

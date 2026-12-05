@@ -48,7 +48,7 @@ Both portals share one app shell (sidebar, top bar, mobile drawer) and are guard
 | UI        | Tailwind CSS 3, shadcn/ui (Radix primitives), lucide-react        |
 | Data      | Supabase (Postgres, Auth, row level security) via `@supabase/ssr` |
 | Client    | TanStack Query, React Hook Form, Zod                              |
-| Motion    | Motion (scroll-pinned hero, parallax), Lenis smooth scrolling       |
+| Motion    | Motion (layered parallax hero, reveals), Lenis smooth scrolling       |
 | Fonts     | Archivo (variable width), IBM Plex Mono                           |
 | Images    | Unsplash photographs, stored in `public/images`                   |
 

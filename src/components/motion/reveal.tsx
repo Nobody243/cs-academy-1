@@ -89,7 +89,7 @@ export function RevealText({
             return (
               <span
                 key={key}
-                className="inline-block overflow-hidden pb-[0.12em] align-bottom [margin-bottom:-0.12em]"
+                className="inline-block overflow-hidden px-[0.07em] pb-[0.2em] align-bottom [margin:0_-0.07em_-0.2em]"
               >
                 <motion.span
                   className={cn("inline-block", part.marked && "mark", joined && "!mr-0 !pr-[0.1em]")}
