@@ -15,7 +15,7 @@ import Link from "next/link";
 import { useRef } from "react";
 import { Counter } from "@/components/motion/counter";
 import { Button } from "@/components/ui/button";
-import { ClassroomScene } from "./classroom-scene";
+import { DepthScene } from "./depth-scene";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -125,7 +125,7 @@ function Pitch({ facts, headingId }: { facts: Facts; headingId?: string }) {
 
 function Headline({ still }: { still: boolean }) {
   return (
-    <span aria-hidden className="display block text-[clamp(3.4rem,7.6vw,7.5rem)] text-[#f1ecdf] [text-shadow:0_4px_40px_rgb(0_0_0/0.55)]">
+    <span aria-hidden className="display block text-[clamp(3.4rem,7.6vw,7.5rem)] text-foreground">
       {["Computer science,", "taught properly."].map((line, i) => (
         <span key={line} className="block overflow-hidden pb-[0.14em] [margin-bottom:-0.14em]">
           <motion.span
@@ -176,6 +176,8 @@ function PinnedHero({ facts }: { facts: Facts }) {
   const pitchOpacity = useTransform(p, [0.42, 0.74], [0, 1]);
   const pitchX = useTransform(p, [0.42, 0.74], [-48, 0]);
   const pitchEvents = useTransform(p, (v) => (v > 0.55 ? "auto" : "none"));
+  // The title floats nearest the camera, so it slides the most against the pointer.
+  const titleX = useTransform(pointerX, (v) => v * -46);
 
   return (
     <section
@@ -191,7 +193,18 @@ function PinnedHero({ facts }: { facts: Facts }) {
             className="absolute inset-0 overflow-hidden"
             style={{ borderRadius: radius, boxShadow: frame }}
           >
-            <ClassroomScene pointerX={pointerX} pointerY={pointerY} progress={p} still={still} />
+            <DepthScene pointerX={pointerX} pointerY={pointerY} progress={p} still={still} />
+            {/* Wash on the glass wall so the title reads; gone once the room is a screen. */}
+            <motion.div
+              aria-hidden
+              className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/50 via-30% to-transparent to-60%"
+              style={{ opacity: introOpacity }}
+            />
+            <motion.div
+              aria-hidden
+              className="absolute inset-0 bg-background/0 dark:bg-background/35"
+              style={{ opacity: introOpacity }}
+            />
             <CallChrome opacity={chromeOpacity} big />
           </motion.div>
           {/* Laptop base */}
@@ -206,13 +219,26 @@ function PinnedHero({ facts }: { facts: Facts }) {
 
         {/* Opening title, over the room. */}
         <motion.div
-          className="container pointer-events-none absolute inset-x-0 bottom-[12vh]"
-          style={{ opacity: introOpacity, y: introY }}
+          className="container pointer-events-none absolute inset-x-0 bottom-[11vh]"
+          style={{ opacity: introOpacity, y: introY, x: titleX }}
         >
+          <motion.p
+            aria-hidden
+            className="eyebrow mb-5 flex items-center gap-3 !text-foreground/70"
+            initial={still ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.4 }}
+          >
+            <span className="relative flex size-2">
+              <span className="absolute inset-0 animate-ping rounded-full bg-primary opacity-60" />
+              <span className="relative size-full rounded-full bg-primary" />
+            </span>
+            CS 201 · Lecture 7 · in session
+          </motion.p>
           <Headline still={still} />
           <motion.p
             aria-hidden
-            className="mt-6 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.14em] text-[#f1ecdf]/70"
+            className="mt-7 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.14em] text-foreground/70"
             initial={still ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 1.4 }}
@@ -254,7 +280,7 @@ function StackedHero({ facts }: { facts: Facts }) {
           className="relative aspect-[16/11] origin-top overflow-hidden rounded-[1.75rem] border-[6px] border-[hsl(var(--bezel))]"
           style={still ? undefined : { scale }}
         >
-          <ClassroomScene pointerX={pointerX} pointerY={pointerY} progress={scrollYProgress} still={still} />
+          <DepthScene pointerX={pointerX} pointerY={pointerY} progress={scrollYProgress} still={still} />
           <CallChrome />
         </motion.div>
       </div>
