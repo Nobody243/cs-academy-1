@@ -34,11 +34,11 @@ Both portals share one app shell (sidebar, top bar, mobile drawer) and are guard
 
 | Home | Catalogue |
 | --- | --- |
-| ![Home](docs/screenshots/home.png) | ![Course catalogue](docs/screenshots/courses.png) |
+| ![Home](docs/screenshots/home.jpg) | ![Course catalogue](docs/screenshots/courses.jpg) |
 
-| Course page | Demo sign-in |
+| Course page | Teacher portal |
 | --- | --- |
-| ![Course detail](docs/screenshots/course.png) | ![Sign-in with demo roles](docs/screenshots/sign-in.png) |
+| ![Course detail](docs/screenshots/course.jpg) | ![Teacher portal overview](docs/screenshots/teacher.jpg) |
 
 ## Tech stack
 
@@ -48,7 +48,9 @@ Both portals share one app shell (sidebar, top bar, mobile drawer) and are guard
 | UI        | Tailwind CSS 3, shadcn/ui (Radix primitives), lucide-react        |
 | Data      | Supabase (Postgres, Auth, row level security) via `@supabase/ssr` |
 | Client    | TanStack Query, React Hook Form, Zod                              |
-| Fonts     | Instrument Serif, IBM Plex Sans, IBM Plex Mono                    |
+| Motion    | Motion (scroll-pinned hero, parallax), Lenis smooth scrolling       |
+| Fonts     | Archivo (variable width), IBM Plex Mono                           |
+| Images    | Unsplash photographs, stored in `public/images`                   |
 
 ## Demo mode
 

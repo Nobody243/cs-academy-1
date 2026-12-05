@@ -201,7 +201,7 @@ export function ClassroomScene({
             </motion.text>
           ))}
         </g>
-        <rect x="826" y="396" width="15" height="30" fill={LIME} className="animate-blink" />
+        <rect x="940" y="396" width="15" height="30" fill={LIME} className="animate-blink" />
       </Sheet>
 
       {/* Teacher, pointing at the highlighted line */}
