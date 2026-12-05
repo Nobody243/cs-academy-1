@@ -1,238 +1,151 @@
-# 🎵 CS Academy - Music & Technology Education Platform
+# CS Academy
 
-A modern, responsive educational platform built with Next.js 15, featuring comprehensive course management, student engagement tools, and a beautiful user interface.
+A course platform for a fictional computer science school: a public catalogue, a student portal and a teacher portal, built with Next.js, shadcn/ui and Supabase.
 
-## ✨ Features
+**Live demo:** https://cs-academy-sepia.vercel.app
 
-### 🎯 **Core Functionality**
-- **Course Catalog**: Comprehensive course listings with filtering and search
-- **About Page**: Company information, statistics, mission, and team
-- **Contact System**: Multi-channel contact forms and information
-- **Responsive Design**: Mobile-first approach with Tailwind CSS
-- **Modern UI**: Shadcn UI components with custom animations
+> **Portfolio project.** CS Academy is not a real school. Every course, instructor, student, grade and date in the app is fictional sample data.
 
-### 🎨 **Design & UX**
-- **Dark Theme**: Professional dark mode interface
-- **Animations**: Smooth transitions and hover effects
-- **Typography**: System fonts for optimal performance
-- **Grid Layouts**: Responsive grid systems for all screen sizes
-- **Interactive Elements**: Cards, buttons, and form components
+## What it does
 
-### 🛠️ **Technical Stack**
-- **Frontend**: Next.js 15 with App Router
-- **Runtime**: React 19 with TypeScript
-- **Styling**: Tailwind CSS 3.4
-- **Components**: Shadcn UI library
-- **Icons**: Lucide React
-- **Build Tool**: Turbopack for fast development
+**Public site**
 
-## 🚀 Getting Started
+- Home page, course catalogue with search and filters (track, level, duration), course detail pages with syllabus and instructor, instructors, about and contact pages
+- Statically rendered and revalidated hourly; light and dark themes; responsive
 
-### Prerequisites
-- Node.js 18+ installed
-- npm or yarn package manager
+**Student portal** (`/student`)
 
-### Installation
+- Overview: continue learning, progress, work due, upcoming sessions
+- My courses with progress, and a lesson-by-lesson course view with completion tracking
+- Assignments: submit or update work, see status (to do, overdue, submitted, graded)
+- Grades with written feedback, schedule (sessions, webinars, deadlines), profile settings
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/your-username/musicnextjs.git
-   cd musicnextjs
-   ```
+**Teacher portal** (`/teacher`)
 
-2. **Install dependencies**
-   ```bash
-   npm install
-   # or
-   yarn install
-   ```
+- Overview: students, active courses, submissions waiting for a grade
+- My courses: create and edit courses with validated forms, publish or keep as draft
+- Course roster with per-student progress and average grade
+- Assignments, and a grading queue for marking with written feedback
+- Schedule live sessions, profile settings
 
-3. **Start development server**
-   ```bash
-   npm run dev
-   # or
-   yarn dev
-   ```
+Both portals share one app shell (sidebar, top bar, mobile drawer) and are guarded by role: a student cannot open `/teacher` and vice versa.
 
-4. **Open in browser**
-   Navigate to [http://localhost:3000](http://localhost:3000)
+## Screenshots
 
-## 📁 Project Structure
+| Home | Catalogue |
+| --- | --- |
+| ![Home](docs/screenshots/home.png) | ![Course catalogue](docs/screenshots/courses.png) |
+
+| Course page | Demo sign-in |
+| --- | --- |
+| ![Course detail](docs/screenshots/course.png) | ![Sign-in with demo roles](docs/screenshots/sign-in.png) |
+
+## Tech stack
+
+| Area      | Choice                                                            |
+| --------- | ----------------------------------------------------------------- |
+| Framework | Next.js 15 (App Router), React 19, TypeScript                     |
+| UI        | Tailwind CSS 3, shadcn/ui (Radix primitives), lucide-react        |
+| Data      | Supabase (Postgres, Auth, row level security) via `@supabase/ssr` |
+| Client    | TanStack Query, React Hook Form, Zod                              |
+| Fonts     | Instrument Serif, IBM Plex Sans, IBM Plex Mono                    |
+
+## Demo mode
+
+If `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` are not set, the app runs entirely on built-in sample data. Nothing needs to be configured.
+
+To try each role, open **Sign in** and choose:
+
+- **Continue as demo student** — signs you in as the sample student (three enrolled courses, work to submit, grades to read)
+- **Continue as demo teacher** — signs you in as the sample teacher (two courses, a roster, a grading queue)
+
+How it works:
+
+- The choice is stored in an HTTP-only cookie, `csa_demo_session`, with the value `student` or `teacher`. There are no credentials. The cookie is ignored when Supabase is configured.
+- Changes you make (submitting work, grading, creating a course, marking lessons complete, editing your profile) are saved to `localStorage` in your browser and never sent to a server. They expire after a week, or you can reset them from **Settings**.
+- Because that state is per browser, you can submit an assignment as the student, exit, sign in as the teacher and grade it, then switch back to read the feedback.
+- Courses created in demo mode appear in the teacher portal only; the public catalogue is rendered on the server from the original sample data.
+
+## Running locally
+
+Requires Node.js 20 or newer.
+
+```bash
+npm install
+npm run dev
+```
+
+Open <http://localhost:3000>. With no environment variables the app starts in demo mode.
+
+Other scripts:
+
+```bash
+npm run build       # production build
+npm run start       # serve the production build
+npm run lint        # ESLint
+npm run type-check  # tsc --noEmit
+```
+
+## Environment variables
+
+Copy `.env.example` to `.env.local`. All variables are optional.
+
+| Variable                        | Purpose                                                        |
+| ------------------------------- | -------------------------------------------------------------- |
+| `NEXT_PUBLIC_SUPABASE_URL`      | Supabase project URL. Leave unset for demo mode.               |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase anon (publishable) key. Leave unset for demo mode.    |
+| `NEXT_PUBLIC_SITE_URL`          | Public URL for metadata and the sitemap. Detected on Vercel.   |
+
+The app never uses a service-role key. All database access goes through the anon key and the signed-in user's session, and is authorised by row level security.
+
+## Using Supabase
+
+1. Create a Supabase project.
+2. Run [`supabase/schema.sql`](supabase/schema.sql) in the SQL editor. It creates the tables, triggers and row level security policies.
+3. Set the two Supabase variables in `.env.local` and restart.
+4. Sign up through `/auth/signup`. New accounts are always students; promote a teacher with SQL.
+
+Details, including how roles and policies work and how to add content, are in [`docs/supabase.md`](docs/supabase.md).
+
+Note: the Supabase path is implemented against the schema in this repository but has had less testing than demo mode, which is what the live deployment uses.
+
+## Project structure
 
 ```
 src/
-├── app/                      # Next.js App Router pages
-│   ├── about/               # About page
-│   ├── contact/             # Contact page
-│   ├── courses/             # Courses page
-│   ├── globals.css          # Global styles
-│   ├── layout.tsx           # Root layout
-│   └── page.tsx             # Home page
-├── components/              # Reusable components
-│   ├── pages/               # Page-specific components
-│   │   ├── about/           # About page components
-│   │   ├── contact/         # Contact page components
-│   │   └── courses/         # Course page components
-│   └── ui/                  # UI library components
-├── data/                    # Static data files
-│   └── music_courses.json   # Course data
-└── utils/                   # Utility functions
-    └── cn.ts                # Class name utility
+  app/
+    (site)/          public pages: home, courses, instructors, about, contact
+    (auth)/auth/     sign in, sign up
+    student/         student portal routes
+    teacher/         teacher portal routes
+    api/session/     who is signed in (for static public pages)
+    auth/callback/   Supabase email confirmation
+  components/
+    ui/              shadcn/ui primitives
+    site/            public site components
+    portal/          shared portal shell, states, schedule, settings
+    student/         student portal screens
+    teacher/         teacher portal screens
+    auth/            sign-in components
+  data/              sample data (people, courses, coursework) and site copy
+  hooks/             session and portal data hooks
+  lib/
+    data/            the data layer (see below)
+    auth/            session resolution, role guard, demo session, server actions
+    supabase/        browser and server clients
+  middleware.ts      keeps signed-out visitors out of the portals
+supabase/schema.sql  database schema and RLS policies
 ```
 
-## 🎨 UI Components
+### Data layer
 
-### **Shadcn UI Components Used**
-- `Card` - Content containers
-- `Badge` - Labels and tags
-- `Button` - Interactive elements
-- `Spotlight` - Hero animations
-- `Background Gradient` - Visual effects
+All reads and writes go through one interface, `DataSource` (`src/lib/data/types.ts`), which has two implementations:
 
-### **Custom Components**
-- `CompanyStats` - Statistics display
-- `EnhancedHeroSection` - Landing page hero
-- `EnhancedFeaturedCourses` - Course showcase
-- `EnhancedNavbar` - Navigation component
+- `demo-source.ts` — the sample data in `src/data`, plus the visitor's changes
+- `supabase-source.ts` — the same operations as Supabase queries
 
-## 📊 Pages Overview
+`src/lib/data/server.ts` and `src/lib/data/browser.ts` pick the implementation based on whether Supabase is configured. Pages and components only ever call the interface, so there are no demo-mode branches in the UI.
 
-### **🏠 Home Page (`/`)**
-- Hero section with call-to-action
-- Featured courses showcase
-- Company statistics
-- Navigation to all sections
+## Deploying
 
-### **📖 About Page (`/about`)**
-- Company mission and vision
-- Team member profiles
-- Company timeline
-- Core values presentation
-- Interactive statistics cards
-
-### **📞 Contact Page (`/contact`)**
-- Multi-field contact form
-- Department contact information
-- FAQ section
-- Campus location details
-- Business hours and contact methods
-
-### **🎓 Courses Page (`/courses`)**
-- Complete course catalog
-- Search and filter functionality
-- Course details with pricing
-- Instructor information
-- Enrollment call-to-actions
-
-## 🛠️ Development
-
-### **Available Scripts**
-```bash
-npm run dev          # Start development server
-npm run build        # Build for production
-npm run start        # Start production server
-npm run lint         # Run ESLint
-npm run type-check   # Run TypeScript checks
-```
-
-### **Development Features**
-- **Hot Reload**: Instant updates with Turbopack
-- **TypeScript**: Full type safety
-- **ESLint**: Code quality enforcement
-- **Prettier**: Code formatting (can be added)
-
-## 🎯 Key Features Implemented
-
-### **✅ Responsive Design**
-- Mobile-first approach
-- Breakpoints: `sm`, `md`, `lg`, `xl`, `2xl`
-- Flexible grid systems
-- Optimized typography scaling
-
-### **✅ Performance Optimizations**
-- System fonts (no Google Fonts loading)
-- Optimized images with Next.js Image component
-- Component code splitting
-- Efficient CSS with Tailwind
-
-### **✅ Accessibility**
-- Semantic HTML structure
-- Proper heading hierarchy
-- Keyboard navigation support
-- Screen reader friendly
-
-### **✅ Modern Development Practices**
-- TypeScript for type safety
-- Component-based architecture
-- Reusable UI components
-- Clean code organization
-
-## 🔧 Configuration Files
-
-- `next.config.ts` - Next.js configuration
-- `tailwind.config.ts` - Tailwind CSS setup
-- `tsconfig.json` - TypeScript configuration
-- `eslint.config.mjs` - ESLint rules
-- `postcss.config.mjs` - PostCSS setup
-
-## 🌟 Customization
-
-### **Adding New Pages**
-1. Create page in `src/app/[page-name]/page.tsx`
-2. Add navigation link in `EnhancedNavbar.tsx`
-3. Include page-specific components in `src/components/pages/[page-name]/`
-
-### **Styling Customization**
-- Edit `tailwind.config.ts` for theme changes
-- Modify `src/app/globals.css` for global styles
-- Use Tailwind classes for component styling
-
-### **Component Development**
-- Follow existing component patterns
-- Use TypeScript interfaces for props
-- Implement responsive design patterns
-- Add proper accessibility attributes
-
-## 📱 Browser Support
-
-- **Modern Browsers**: Chrome, Firefox, Safari, Edge
-- **Mobile**: iOS Safari, Chrome Mobile
-- **Responsive**: All common screen sizes
-- **Performance**: Optimized for all devices
-
-## 🚀 Deployment
-
-### **Vercel (Recommended)**
-```bash
-npm i -g vercel
-vercel --prod
-```
-
-### **Other Platforms**
-- **Netlify**: Connect GitHub repository
-- **AWS**: Use AWS Amplify
-- **Docker**: Build container with provided Dockerfile
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit changes (`git commit -m 'Add amazing feature'`)
-4. Push to branch (`git push origin feature/amazing-feature`)
-5. Open Pull Request
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 🙏 Acknowledgments
-
-- **Next.js Team** - For the amazing framework
-- **Tailwind CSS** - For the utility-first CSS framework
-- **Shadcn** - For the beautiful UI components
-- **Lucide** - For the comprehensive icon library
-- **Vercel** - For hosting and deployment platform
-
----
-
-**Built with ❤️ using Next.js 15 and modern web technologies**
+The project deploys to Vercel with no configuration. Leave the Supabase variables unset for a demo deployment, or add them in the Vercel project settings to use a real database.
