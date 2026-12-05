@@ -134,7 +134,7 @@ function Player({ data }: { data: PlayerData }) {
                   Lesson {index + 1} of {lessons.length} · {lesson.minutes} min
                 </span>
               </div>
-              <h2 className="mt-3 font-serif text-3xl leading-tight">{lesson.title}</h2>
+              <h2 className="mt-3 font-display text-3xl leading-tight">{lesson.title}</h2>
             </div>
             <Button
               onClick={complete}

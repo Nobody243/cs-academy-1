@@ -91,7 +91,7 @@ function NewSessionDialog() {
       </DialogTrigger>
       <DialogContent className="sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle className="font-serif text-2xl font-normal">Schedule a session</DialogTitle>
+          <DialogTitle className="font-display text-2xl">Schedule a session</DialogTitle>
           <DialogDescription>
             Live sessions appear on the schedule of every student in the course.
           </DialogDescription>

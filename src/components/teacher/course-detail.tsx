@@ -118,7 +118,7 @@ function Syllabus({ course }: { course: CourseDetail }) {
             <CardDescription className="font-mono text-xs">
               Module {String(i + 1).padStart(2, "0")}
             </CardDescription>
-            <CardTitle className="font-serif text-2xl font-normal">{module.title}</CardTitle>
+            <CardTitle className="font-display text-2xl">{module.title}</CardTitle>
           </CardHeader>
           <CardContent>
             <ol className="divide-y border-t text-sm">

@@ -63,7 +63,7 @@ function AssignmentDialog({
   return (
     <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-xl">
       <DialogHeader>
-        <DialogTitle className="font-serif text-2xl font-normal">{assignment.title}</DialogTitle>
+        <DialogTitle className="font-display text-2xl">{assignment.title}</DialogTitle>
         <DialogDescription>
           {assignment.courseTitle} · {assignment.points} points · due{" "}
           {formatDateTime(assignment.dueAt)}
@@ -84,7 +84,7 @@ function AssignmentDialog({
             </p>
           </div>
           <div className="rounded-md border border-success/40 p-4">
-            <p className="font-serif text-4xl leading-none">
+            <p className="font-display text-4xl leading-none">
               {submission.grade}
               <span className="text-xl text-muted-foreground"> / {assignment.points}</span>
             </p>
@@ -170,7 +170,7 @@ function AssignmentList({
                   </p>
                 </div>
                 {status === "graded" && submission && (
-                  <p className="font-serif text-3xl leading-none">
+                  <p className="font-display text-3xl leading-none">
                     {submission.grade}
                     <span className="text-base text-muted-foreground">/{assignment.points}</span>
                   </p>

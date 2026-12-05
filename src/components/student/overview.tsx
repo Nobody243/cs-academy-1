@@ -103,7 +103,7 @@ export function StudentOverview() {
                 <CardContent className="grid items-center gap-6 p-6 md:grid-cols-[1fr_auto]">
                   <div className="min-w-0">
                     <p className="font-mono text-xs text-primary">{resume.course.code}</p>
-                    <h3 className="mt-1 font-serif text-3xl leading-tight">
+                    <h3 className="mt-1 font-display text-3xl leading-tight">
                       {resume.course.title}
                     </h3>
                     <p className="mt-2 text-sm text-muted-foreground">

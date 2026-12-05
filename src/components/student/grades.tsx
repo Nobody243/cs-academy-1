@@ -106,7 +106,7 @@ export function StudentGrades() {
                           <TableCell className="whitespace-nowrap text-right font-mono">
                             {g.grade} / {g.assignment.points}
                           </TableCell>
-                          <TableCell className="text-right font-serif text-2xl leading-none">
+                          <TableCell className="text-right font-display text-2xl leading-none">
                             {g.pct}
                           </TableCell>
                         </TableRow>

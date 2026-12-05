@@ -21,7 +21,7 @@ const links = [
 
 function AuthButton({ className, onNavigate }: { className?: string; onNavigate?: () => void }) {
   const session = useSession();
-  if (session === undefined) return <Skeleton className={cn("h-9 w-24", className)} />;
+  if (session === undefined) return <Skeleton className={cn("h-9 w-24 rounded-full", className)} />;
   return session ? (
     <Button asChild className={className}>
       <Link href={session.role === "student" ? "/student" : "/teacher"} onClick={onNavigate}>
@@ -42,8 +42,8 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/85">
-      <div className="container flex h-14 items-center gap-6">
+    <header className="sticky top-0 z-40 border-b border-transparent bg-background/90 backdrop-blur-md supports-[backdrop-filter]:bg-background/75">
+      <div className="container flex h-16 items-center gap-8">
         <Logo />
         <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
           {links.map((link) => {
@@ -54,8 +54,8 @@ export function SiteHeader() {
                 href={link.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "rounded-md px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground",
-                  active && "text-foreground underline decoration-primary decoration-2 underline-offset-[10px]",
+                  "rounded-full px-3.5 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground",
+                  active && "bg-secondary text-foreground",
                 )}
               >
                 {link.label}
@@ -82,7 +82,7 @@ export function SiteHeader() {
                     key={link.href}
                     href={link.href}
                     onClick={() => setOpen(false)}
-                    className="border-b py-3 font-serif text-2xl"
+                    className="display border-b py-4 text-4xl"
                   >
                     {link.label}
                   </Link>

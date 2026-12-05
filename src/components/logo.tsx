@@ -5,23 +5,16 @@ export function Logo({ href = "/", className }: { href?: string; className?: str
   return (
     <Link
       href={href}
-      className={cn(
-        "inline-flex items-center gap-2 rounded-sm font-mono text-sm font-medium tracking-tight",
-        className,
-      )}
+      className={cn("group inline-flex items-center gap-2.5 rounded-full", className)}
       aria-label="CS Academy home"
     >
       <span
         aria-hidden
-        className="grid size-7 place-items-center rounded-sm bg-foreground text-[13px] text-background"
+        className="grid size-8 place-items-center rounded-full bg-highlight font-display text-[15px] leading-none text-highlight-foreground transition-transform duration-500 group-hover:rotate-[360deg]"
       >
-        <span>
-          cs<span className="text-primary">_</span>
-        </span>
+        cs
       </span>
-      <span>
-        CS<span className="text-muted-foreground">/</span>Academy
-      </span>
+      <span className="font-display text-xl leading-none">CS Academy</span>
     </Link>
   );
 }

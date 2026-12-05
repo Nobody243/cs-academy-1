@@ -42,7 +42,7 @@ export function ScheduleList({
               <span className="text-xs uppercase tracking-wider text-muted-foreground">
                 {date.weekday}
               </span>
-              <span className="font-serif text-3xl leading-none sm:block sm:text-4xl">
+              <span className="font-display text-3xl leading-none sm:block sm:text-4xl">
                 {date.day}
               </span>
               <span className="text-xs uppercase tracking-wider text-primary">{date.month}</span>

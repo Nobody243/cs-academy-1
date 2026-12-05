@@ -21,18 +21,18 @@ export function WebinarList({ webinars }: { webinars: Webinar[] }) {
               <span className="block text-xs uppercase tracking-wider text-muted-foreground">
                 {date.weekday}
               </span>
-              <span className="block font-serif text-5xl leading-none">{date.day}</span>
-              <span className="block text-xs uppercase tracking-wider text-primary">
+              <span className="display block text-6xl">{date.day}</span>
+              <span className="mt-1 block text-xs uppercase tracking-wider text-muted-foreground">
                 {date.month}
               </span>
             </time>
             <div>
-              <h3 className="font-serif text-2xl leading-tight">{webinar.title}</h3>
+              <h3 className="font-display text-3xl leading-none">{webinar.title}</h3>
               <p className="mt-2 max-w-2xl text-sm text-muted-foreground">{webinar.description}</p>
               <p className="mt-3 text-sm">with {webinar.hostName}</p>
             </div>
             <div className="flex flex-row items-start gap-2 font-mono text-xs sm:flex-col sm:items-end">
-              <Badge variant="outline" className="rounded-sm font-normal">
+              <Badge variant="outline" className="rounded-full font-normal">
                 {webinar.track}
               </Badge>
               <span className="text-muted-foreground">

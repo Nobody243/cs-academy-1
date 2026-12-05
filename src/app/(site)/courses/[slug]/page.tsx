@@ -1,5 +1,6 @@
 import { Check, ChevronRight, FileText, FlaskConical, ListChecks, PlayCircle } from "lucide-react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { EnrollButton } from "@/components/site/enroll-button";
@@ -12,6 +13,7 @@ import {
 } from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
+import { courseImage } from "@/data/media";
 import { flattenLessons } from "@/lib/data/helpers";
 import { loadPublic } from "@/lib/data/server";
 import type { LessonKind } from "@/lib/data/types";
@@ -56,12 +58,9 @@ export default async function CoursePage({ params }: Props) {
 
   return (
     <>
-      <section className="relative border-b">
-        <div
-          aria-hidden
-          className="bg-grid absolute inset-0 [mask-image:linear-gradient(to_bottom,black,transparent)]"
-        />
-        <div className="container relative py-12 sm:py-16">
+      <section className="border-b">
+        <div className="container grid items-end gap-10 py-10 sm:py-14 lg:grid-cols-[1.25fr_1fr]">
+          <div>
           <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 font-mono text-xs text-muted-foreground">
             <Link href="/courses" className="hover:text-foreground">
               Courses
@@ -69,18 +68,29 @@ export default async function CoursePage({ params }: Props) {
             <ChevronRight aria-hidden className="size-3" />
             <span>{course.track}</span>
           </nav>
-          <p className="mt-8 font-mono text-sm font-medium text-primary">{course.code}</p>
-          <h1 className="display mt-3 max-w-4xl text-5xl sm:text-7xl">{course.title}</h1>
+          <p className="mt-8"><span className="rounded-full bg-highlight px-3 py-1 font-mono text-xs font-medium uppercase tracking-wider text-highlight-foreground">{course.code}</span></p>
+          <h1 className="display mt-5 max-w-4xl text-6xl sm:text-7xl lg:text-8xl">{course.title}</h1>
           <p className="mt-6 max-w-2xl text-lg text-muted-foreground">{course.summary}</p>
           <ul className="mt-6 flex flex-wrap gap-1.5" aria-label="Topics">
             {course.topics.map((topic) => (
               <li key={topic}>
-                <Badge variant="secondary" className="rounded-sm font-mono font-normal">
+                <Badge variant="secondary" className="rounded-full font-mono font-normal">
                   {topic}
                 </Badge>
               </li>
             ))}
           </ul>
+          </div>
+          <div className="relative aspect-[16/10] overflow-hidden rounded-3xl lg:aspect-[4/3]">
+            <Image
+              src={courseImage(course)}
+              alt=""
+              fill
+              priority
+              sizes="(min-width: 1024px) 520px, 100vw"
+              className="object-cover"
+            />
+          </div>
         </div>
       </section>
 
@@ -126,14 +136,14 @@ export default async function CoursePage({ params }: Props) {
                         <span className="font-mono text-xs text-muted-foreground">
                           {String(i + 1).padStart(2, "0")}
                         </span>
-                        <span className="font-serif text-2xl leading-tight">{module.title}</span>
+                        <span className="font-display text-2xl leading-tight">{module.title}</span>
                       </span>
                       <span className="hidden font-mono text-xs font-normal text-muted-foreground sm:block">
                         {module.lessons.length} lessons
                       </span>
                     </AccordionTrigger>
                     <AccordionContent>
-                      <ul className="ml-0 divide-y rounded-md border sm:ml-9">
+                      <ul className="ml-0 divide-y rounded-2xl border sm:ml-9">
                         {module.lessons.map((lesson) => {
                           const Icon = kindIcon[lesson.kind];
                           return (
@@ -156,7 +166,7 @@ export default async function CoursePage({ params }: Props) {
         </div>
 
         <aside className="space-y-5 lg:sticky lg:top-20 lg:self-start">
-          <Card className="shadow-none">
+          <Card className="rounded-3xl shadow-none">
             <CardContent className="space-y-5 p-6">
               <EnrollButton courseId={course.id} slug={course.slug} />
               <dl className="divide-y border-t text-sm">
@@ -171,13 +181,13 @@ export default async function CoursePage({ params }: Props) {
           </Card>
 
           {course.instructor && (
-            <Card className="shadow-none">
+            <Card className="rounded-3xl shadow-none">
               <CardContent className="p-6">
                 <h2 className="eyebrow">Instructor</h2>
                 <div className="mt-4 flex items-center gap-3">
                   <InitialsAvatar name={course.instructor.name} className="size-11" />
                   <div>
-                    <p className="font-serif text-xl leading-tight">{course.instructor.name}</p>
+                    <p className="font-display text-xl leading-tight">{course.instructor.name}</p>
                     <p className="font-mono text-xs text-muted-foreground">
                       {course.instructor.headline}
                     </p>

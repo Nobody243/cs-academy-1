@@ -38,10 +38,10 @@ export function DemoSignIn({ next }: { next?: string }) {
       {personas.map(({ role, icon: Icon, title, points }) => {
         const user = demoUser(role);
         return (
-          <Card key={role} className="flex flex-col shadow-none">
+          <Card key={role} className="flex flex-col rounded-3xl shadow-none">
             <CardHeader>
               <Icon aria-hidden className="size-6 text-primary" />
-              <CardTitle className="pt-3 font-serif text-3xl font-normal leading-none">
+              <CardTitle className="font-display pt-3 text-4xl leading-none">
                 {role === "student" ? "Student portal" : "Teacher portal"}
               </CardTitle>
               <p className="font-mono text-xs text-muted-foreground">

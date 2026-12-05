@@ -77,7 +77,7 @@ function GradeDialog({ item, onClose }: { item: TeacherSubmission; onClose: () =
   return (
     <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-xl">
       <DialogHeader>
-        <DialogTitle className="font-serif text-2xl font-normal">{assignment.title}</DialogTitle>
+        <DialogTitle className="font-display text-2xl">{assignment.title}</DialogTitle>
         <DialogDescription>
           {studentName} · {assignment.courseTitle} · submitted{" "}
           {formatDateTime(submission.submittedAt)}

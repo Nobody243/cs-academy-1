@@ -53,8 +53,14 @@ export function SiteFooter() {
         ))}
       </div>
       <div className="border-t">
-        <p className="container py-4 font-mono text-xs text-muted-foreground">
-          Built with Next.js, Tailwind CSS, shadcn/ui and Supabase.
+        <p className="container flex flex-wrap justify-between gap-x-8 gap-y-1 py-4 font-mono text-xs text-muted-foreground">
+          <span>Built with Next.js, Tailwind CSS, shadcn/ui and Supabase.</span>
+          <span>Photography from Unsplash.</span>
+        </p>
+      </div>
+      <div aria-hidden className="overflow-hidden">
+        <p className="display -mb-[0.2em] select-none whitespace-nowrap text-center text-[19vw] leading-none text-foreground/[0.07]">
+          CS Academy
         </p>
       </div>
     </footer>

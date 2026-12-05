@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader, SectionHeading } from "@/components/site/section-heading";
 import { Button } from "@/components/ui/button";
+import { scenes } from "@/data/media";
 import { principles } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -23,11 +24,13 @@ export default function AboutPage() {
       <PageHeader
         label="About"
         title="A school that exists to show how one could work."
+        mark="how one could work."
+        image={scenes.library}
         description="CS Academy is a portfolio project: a complete course platform built around a fictional computer science school."
       />
 
       <section className="container grid gap-12 py-14 lg:grid-cols-[1fr_1.3fr] lg:py-20">
-        <SectionHeading label="The idea" title="What this project demonstrates." />
+        <SectionHeading label="The idea" title="What this project demonstrates." className="lg:self-start" />
         <div className="max-w-prose space-y-5 text-lg leading-relaxed">
           <p>
             Course platforms have three audiences with very different needs: a visitor deciding
@@ -53,13 +56,13 @@ export default function AboutPage() {
             title="How the fictional academy teaches."
             description="The sample courses were written to follow a consistent approach."
           />
-          <ul className="mt-10 grid gap-px overflow-hidden rounded-lg border bg-border sm:grid-cols-2">
+          <ul className="mt-12 grid gap-px overflow-hidden rounded-3xl border bg-border sm:grid-cols-2">
             {principles.map((principle, i) => (
               <li key={principle.title} className="bg-background p-6 sm:p-8">
-                <span className="font-mono text-xs text-primary">
+                <span className="font-mono text-xs text-muted-foreground">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <h3 className="mt-4 font-serif text-3xl">{principle.title}</h3>
+                <h3 className="font-display mt-6 text-4xl leading-none">{principle.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                   {principle.body}
                 </p>
@@ -70,7 +73,7 @@ export default function AboutPage() {
       </section>
 
       <section className="container grid gap-12 py-14 lg:grid-cols-[1fr_1.3fr] lg:py-20">
-        <SectionHeading label="Under the hood" title="How it is built." />
+        <SectionHeading label="Under the hood" title="How it is built." className="lg:self-start" />
         <div>
           <dl className="divide-y border-y">
             {stack.map(([term, detail]) => (

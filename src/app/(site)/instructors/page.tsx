@@ -17,12 +17,13 @@ export default async function InstructorsPage() {
     <>
       <PageHeader
         label="People"
-        title="Instructors"
-        description="Each course is led by one instructor who writes the material, runs the live sessions and marks the work. The profiles below are fictional sample data."
+        title="The people who mark your work."
+        mark="mark your work."
+        description="Each course is led by one instructor who writes the material, runs the live sessions and marks the work. The profiles below are fictional sample data, and the portraits are stock photography."
       />
-      <section className="container py-10 sm:py-14">
+      <section className="container py-14 sm:py-20">
         {instructors.length > 0 ? (
-          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
             {instructors.map((instructor) => (
               <li key={instructor.id}>
                 <InstructorCard instructor={instructor} />

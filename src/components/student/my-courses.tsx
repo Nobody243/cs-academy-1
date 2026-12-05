@@ -30,7 +30,7 @@ function EnrolledCard({ item }: { item: EnrolledCourse }) {
             <span className="eyebrow">{course.level}</span>
           )}
         </div>
-        <h2 className="font-serif text-2xl leading-tight">{course.title}</h2>
+        <h2 className="font-display text-2xl leading-tight">{course.title}</h2>
         <p className="text-sm text-muted-foreground">{course.instructorName}</p>
       </CardHeader>
       <CardContent className="flex-1 space-y-3">

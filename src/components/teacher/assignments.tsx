@@ -102,7 +102,7 @@ function NewAssignmentDialog() {
       </DialogTrigger>
       <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle className="font-serif text-2xl font-normal">New assignment</DialogTitle>
+          <DialogTitle className="font-display text-2xl">New assignment</DialogTitle>
           <DialogDescription>Students in the course will see it straight away.</DialogDescription>
         </DialogHeader>
         <Form {...form}>

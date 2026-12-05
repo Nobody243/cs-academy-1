@@ -100,7 +100,7 @@ export function CourseCatalogue({ courses }: { courses: Course[] }) {
         role="search"
         aria-label="Filter courses"
         onSubmit={(e) => e.preventDefault()}
-        className="grid gap-4 rounded-lg border bg-card p-4 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr]"
+        className="grid gap-4 rounded-3xl border bg-card p-5 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr]"
       >
         <div className="space-y-1.5">
           <Label htmlFor="course-search" className="eyebrow">
@@ -157,7 +157,7 @@ export function CourseCatalogue({ courses }: { courses: Course[] }) {
       </div>
 
       {filtered.length > 0 ? (
-        <ul className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:[&>li]:h-[31rem]">
           {filtered.map((course) => (
             <li key={course.id}>
               <CourseCard course={course} />
@@ -165,8 +165,8 @@ export function CourseCatalogue({ courses }: { courses: Course[] }) {
           ))}
         </ul>
       ) : (
-        <div className="mt-4 rounded-lg border border-dashed px-6 py-16 text-center">
-          <p className="font-serif text-3xl">No courses match those filters.</p>
+        <div className="mt-4 rounded-3xl border border-dashed px-6 py-16 text-center">
+          <p className="font-display text-4xl">No courses match those filters.</p>
           <p className="mt-2 text-sm text-muted-foreground">
             {courses.length === 0
               ? "The catalogue is empty. Publish a course from the teacher portal to see it here."

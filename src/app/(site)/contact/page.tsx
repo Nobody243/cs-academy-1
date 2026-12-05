@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ContactForm } from "@/components/site/contact-form";
 import { PageHeader } from "@/components/site/section-heading";
 import { Card, CardContent } from "@/components/ui/card";
+import { scenes } from "@/data/media";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -19,11 +20,13 @@ export default function ContactPage() {
     <>
       <PageHeader
         label="Contact"
-        title="Get in touch"
+        title="Get in touch."
+        mark="in touch."
+        image={scenes.writing}
         description="A working, validated contact form. Because this is a demo, submissions are not sent or stored."
       />
       <section className="container grid gap-10 py-10 sm:py-14 lg:grid-cols-[1.4fr_1fr]">
-        <Card className="shadow-none">
+        <Card className="rounded-3xl shadow-none">
           <CardContent className="p-6 sm:p-8">
             <ContactForm />
           </CardContent>

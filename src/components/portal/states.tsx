@@ -45,7 +45,7 @@ export function StatCard({
           <p className="eyebrow">{label}</p>
           {Icon && <Icon aria-hidden className="size-4 text-muted-foreground" />}
         </div>
-        <p className="mt-3 font-serif text-5xl leading-none">{value}</p>
+        <p className="mt-3 font-display text-5xl leading-none">{value}</p>
         {hint && <p className="mt-2 text-xs text-muted-foreground">{hint}</p>}
       </CardContent>
     </Card>
@@ -73,7 +73,7 @@ export function EmptyState({
       )}
     >
       {Icon && <Icon aria-hidden className="mb-4 size-6 text-muted-foreground" />}
-      <p className="font-serif text-2xl">{title}</p>
+      <p className="font-display text-2xl">{title}</p>
       {description && <p className="mt-1 max-w-sm text-sm text-muted-foreground">{description}</p>}
       {children && <div className="mt-5">{children}</div>}
     </div>
@@ -87,7 +87,7 @@ export function ErrorState({ error, onRetry }: { error: unknown; onRetry?: () =>
       className="flex flex-col items-center rounded-lg border border-destructive/40 px-6 py-12 text-center"
     >
       <AlertTriangle aria-hidden className="mb-4 size-6 text-destructive" />
-      <p className="font-serif text-2xl">This could not be loaded.</p>
+      <p className="font-display text-2xl">This could not be loaded.</p>
       <p className="mt-1 max-w-sm text-sm text-muted-foreground">
         {error instanceof Error ? error.message : "An unexpected error occurred."}
       </p>
