@@ -20,13 +20,8 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 // Fixed illustration colours. The sky, hills and clouds follow the theme
 // through CSS variables; the objects keep these in both themes.
 const INK = "#161336";
-const VIOLET = "#6C5CE7";
-const LILAC = "#E4DFFF";
 const SUN = "#FFC933";
-const CORAL = "#FF7A59";
 const PAPER = "#FFFDF8";
-const WOOD = "#F3BE7C";
-const WOOD_DEEP = "#DC9C52";
 
 type Scene = {
   pointerX: MotionValue<number>;
@@ -68,8 +63,8 @@ function Layer({
     >
       <motion.div style={scene.still ? undefined : { x, y }}>
         <motion.div
-          initial={scene.still ? false : { opacity: 0, y: 70, scale: 0.9 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
+          initial={scene.still ? false : { opacity: 0, y: 70 }}
+          animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.2, ease: EASE, delay: 0.15 + order * 0.07 }}
         >
           {children}
@@ -125,303 +120,188 @@ function Cloud({ className }: { className?: string }) {
   );
 }
 
-function Laptop() {
-  const lines: [number, number, number, string][] = [
-    [60, 34, 86, VIOLET],
-    [154, 34, 54, CORAL],
-    [80, 56, 110, LILAC],
-    [198, 56, 66, SUN],
-    [80, 78, 72, CORAL],
-    [160, 78, 104, LILAC],
-    [60, 100, 54, VIOLET],
-    [60, 130, 132, LILAC],
-    [200, 130, 48, SUN],
-    [80, 152, 96, VIOLET],
-  ];
+/**
+ * One ridge of the landscape: a full-width silhouette in a single tone, with
+ * whatever stands on it drawn into the same shape. On narrow screens the
+ * middle of the drawing is kept and the sides are cropped, so nothing is
+ * squashed.
+ */
+function Ridge({
+  tone,
+  children,
+}: {
+  tone: string;
+  children: React.ReactNode;
+}) {
   return (
-    <svg viewBox="0 0 360 240" className="block w-full">
-      <rect x="30" width="300" height="200" rx="16" fill={INK} />
-      <rect x="42" y="12" width="276" height="176" rx="7" fill={PAPER} />
-      {lines.map(([x, y, w, fill]) => (
-        <rect
-          key={`${x}-${y}`}
-          x={x}
-          y={y}
-          width={w}
-          height="10"
-          rx="5"
-          fill={fill}
-        />
-      ))}
-      <rect y="204" width="360" height="24" rx="12" fill={LILAC} />
-      <rect x="146" y="204" width="68" height="9" rx="4.5" fill="#CFC8FA" />
-    </svg>
+    <>
+      <svg
+        viewBox="0 0 1600 420"
+        preserveAspectRatio="xMidYMax slice"
+        className="block aspect-[900/420] w-full lg:aspect-[1600/420]"
+        fill={tone}
+      >
+        {children}
+      </svg>
+      <div className="-mt-px h-[160vh]" style={{ background: tone }} />
+    </>
   );
 }
 
-function Terminal() {
+const SKYLINE =
+  "M0 420V300h80v-70h70v70h40V180h70v70h40V140h30v-30h20v30h30v140h50v-80h90v60h40V120h80v160h50v-60h60v-90h24v-40h12v40h24v90h50v80h60V170h90v110h40v-60h70v-70h60v130h50V150h36v-36h28v36h36v150h50v-90h80v60h40v-110h70v140h54v-50h70v70h56V420z";
+
+function Mountains() {
   return (
-    <svg viewBox="0 0 300 200" className="block w-full">
+    <Ridge tone="hsl(var(--hill-far))">
+      <path d="M0 420V250l140-80 90 60L360 80l120 110 80-50 150 130 110-90L940 70l140 140 90-60 130 90 120-70 180 120v130z" />
+      <g fill={PAPER} opacity="0.5">
+        <path d="M360 80l-46 53 30 14 22-18 30 20 12-23z" />
+        <path d="M940 70l-52 52 34 12 24-20 28 22 16-18z" />
+      </g>
+    </Ridge>
+  );
+}
+
+function Skyline() {
+  return (
+    <Ridge tone="hsl(var(--ridge-2))">
+      <defs>
+        <pattern
+          id="hero-windows"
+          width="20"
+          height="24"
+          patternUnits="userSpaceOnUse"
+        >
+          <rect x="7" y="8" width="6" height="9" fill={PAPER} />
+        </pattern>
+        <clipPath id="hero-skyline">
+          <path d={SKYLINE} />
+        </clipPath>
+      </defs>
+      <path d={SKYLINE} />
       <rect
-        x="12"
-        y="14"
-        width="280"
-        height="180"
-        rx="18"
-        fill={INK}
+        width="1600"
+        height="296"
+        fill="url(#hero-windows)"
         opacity="0.3"
+        clipPath="url(#hero-skyline)"
       />
-      <rect width="280" height="180" rx="18" fill={INK} />
-      <circle cx="22" cy="20" r="5.5" fill={CORAL} />
-      <circle cx="40" cy="20" r="5.5" fill={SUN} />
-      <circle cx="58" cy="20" r="5.5" fill={VIOLET} />
-      <g
-        fontFamily="ui-monospace, Menlo, Consolas, monospace"
-        fontSize="19"
-        fontWeight="600"
-      >
-        <text x="22" y="72" fill={PAPER}>
-          $ run tests
-        </text>
-        <text x="22" y="106" fill={SUN}>
-          ✓ 12 passed
-        </text>
-        <text x="22" y="140" fill="#A79FF5">
-          $
-        </text>
+      <path
+        d={SKYLINE}
+        fill="none"
+        stroke="hsl(var(--ridge-2))"
+        strokeWidth="13"
+      />
+      <g fill={SUN}>
+        <rect x="307" y="176" width="6" height="9" />
+        <rect x="587" y="152" width="6" height="9" />
+        <rect x="607" y="200" width="6" height="9" />
+        <rect x="947" y="200" width="6" height="9" />
+        <rect x="1247" y="176" width="6" height="9" />
+        <rect x="1267" y="224" width="6" height="9" />
       </g>
-      <rect x="42" y="124" width="12" height="20" fill={SUN} />
-    </svg>
+    </Ridge>
   );
 }
 
-/** A chalkboard on an easel, with a search tree and its cost worked out. */
-function Chalkboard() {
-  const edges: [number, number, number, number][] = [
-    [92, 66, 62, 112],
-    [92, 66, 122, 112],
-    [62, 112, 44, 158],
-    [62, 112, 80, 158],
-  ];
-  const nodes: [number, number][] = [
-    [62, 112],
-    [122, 112],
-    [44, 158],
-    [80, 158],
+/** A hill with the academy on it: columned hall, wings and a clock tower. */
+function Campus() {
+  const trees: [number, number, number][] = [
+    [300, 252, 34],
+    [352, 266, 24],
+    [470, 262, 28],
+    [524, 240, 38],
+    [1066, 236, 40],
+    [1124, 258, 30],
+    [1330, 262, 36],
+    [1384, 276, 24],
   ];
   return (
-    <svg viewBox="0 0 300 336" className="block w-full">
-      <g stroke={WOOD_DEEP} strokeWidth="13" strokeLinecap="round">
-        <path d="M74 236L42 326" />
-        <path d="M226 236l32 90" />
-      </g>
-      <rect x="8" y="8" width="284" height="226" rx="14" fill={WOOD} />
-      <rect x="22" y="22" width="256" height="198" rx="7" fill={INK} />
-      <g stroke={PAPER} strokeWidth="3.5" strokeLinecap="round" fill="none">
-        {edges.map(([x1, y1, x2, y2]) => (
-          <path key={`${x2}-${y2}`} d={`M${x1} ${y1}L${x2} ${y2}`} />
-        ))}
-        {nodes.map(([cx, cy]) => (
-          <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="12" fill={INK} />
-        ))}
-        <path d="M160 116q14-10 28 0t28 0 28 0" opacity="0.7" />
-        <path
-          d="M168 196v-34M194 196v-58M220 196v-22M246 196v-46"
-          stroke={CORAL}
-          strokeWidth="11"
-        />
-      </g>
-      <circle cx="92" cy="66" r="14" fill={SUN} />
-      <text
-        x="158"
-        y="96"
-        fontFamily="ui-monospace, Menlo, Consolas, monospace"
-        fontSize="23"
-        fontWeight="700"
-        fill={SUN}
-      >
-        O(log n)
-      </text>
-      <rect x="2" y="228" width="296" height="16" rx="8" fill={WOOD_DEEP} />
-      <rect x="196" y="221" width="30" height="9" rx="4.5" fill={PAPER} />
-    </svg>
-  );
-}
-
-/** Three textbooks with a mortarboard resting on top. */
-function Books() {
-  return (
-    <svg viewBox="0 0 230 250" className="block w-full">
-      <rect x="14" y="204" width="204" height="42" rx="9" fill={CORAL} />
-      <rect
-        x="34"
-        y="221"
-        width="64"
-        height="7"
-        rx="3.5"
-        fill={PAPER}
-        opacity="0.85"
-      />
-      <rect x="30" y="158" width="186" height="42" rx="9" fill={VIOLET} />
-      <rect x="132" y="175" width="60" height="7" rx="3.5" fill={SUN} />
-      <rect x="8" y="112" width="176" height="42" rx="9" fill={PAPER} />
-      <rect x="28" y="129" width="74" height="7" rx="3.5" fill={VIOLET} />
-      <g transform="translate(6 8) scale(0.86)">
-        <path d="M52 76v38q50 30 100 0V76z" fill="#2A2466" />
-        <path d="M102 8l92 46-92 46L10 54z" fill={INK} />
-        <path
-          d="M194 54v50"
-          stroke={SUN}
-          strokeWidth="5"
-          strokeLinecap="round"
-        />
-        <circle cx="194" cy="112" r="10" fill={SUN} />
-      </g>
-    </svg>
-  );
-}
-
-function Notebook() {
-  const rows = [54, 82, 138, 166, 194];
-  return (
-    <svg viewBox="0 0 236 270" className="block w-full">
-      <rect
-        x="30"
-        y="18"
-        width="200"
-        height="246"
-        rx="14"
-        fill={INK}
-        opacity="0.22"
-      />
-      <rect x="20" y="6" width="200" height="246" rx="14" fill={PAPER} />
-      {rows.map((y, i) => (
-        <rect
-          key={y}
-          x="52"
-          y={y}
-          width={i % 2 ? 108 : 140}
-          height="9"
-          rx="4.5"
-          fill={LILAC}
-        />
+    <Ridge tone="hsl(var(--hill-mid))">
+      <path d="M0 420V270c200-50 420 30 640-8h320c220-32 440 38 640-12v170z" />
+      {trees.map(([cx, cy, r]) => (
+        <g key={cx}>
+          <circle cx={cx} cy={cy} r={r} />
+          <rect x={cx - 4} y={cy} width="8" height={r + 26} />
+        </g>
       ))}
-      <rect x="46" y="101" width="132" height="22" rx="5" fill={SUN} />
-      <rect
-        x="52"
-        y="108"
-        width="96"
-        height="9"
-        rx="4.5"
-        fill={INK}
-        opacity="0.8"
-      />
+      <rect x="596" y="212" width="408" height="60" />
+      <rect x="656" y="178" width="288" height="94" />
+      <path d="M644 180L800 116l156 64z" />
+      <rect x="778" y="58" width="44" height="80" />
+      <path d="M770 60l30-34 30 34z" />
+      <rect x="799" y="4" width="2.5" height="26" />
+      <path d="M801 5l22 7-22 7z" fill={SUN} />
+      <circle cx="800" cy="88" r="12" fill={SUN} />
       <path
-        d="M150 214l14 14 30-34"
-        stroke={CORAL}
-        strokeWidth="9"
+        d="M800 80v8h6"
+        stroke={INK}
+        strokeWidth="2.5"
         strokeLinecap="round"
-        strokeLinejoin="round"
         fill="none"
       />
-      {[30, 62, 94, 126, 158, 190, 222].map((y) => (
-        <rect key={y} x="8" y={y} width="26" height="10" rx="5" fill={INK} />
-      ))}
-    </svg>
-  );
-}
-
-function Mug() {
-  return (
-    <svg viewBox="0 0 170 200" className="block w-full">
-      <g
-        stroke="hsl(var(--cloud))"
-        strokeWidth="7"
-        strokeLinecap="round"
-        fill="none"
-        opacity="0.9"
-      >
-        <path d="M52 56q-12-14 0-26t0-24" />
-        <path d="M88 60q-12-14 0-26t0-24" />
+      <g fill={PAPER} opacity="0.32">
+        {[676, 714, 752, 834, 872, 910].map((x) => (
+          <rect key={x} x={x} y="194" width="14" height="74" rx="3" />
+        ))}
+        <path d="M786 268v-44a14 14 0 0128 0v44z" />
+        {[610, 632, 954, 976].map((x) => (
+          <rect key={x} x={x} y="228" width="12" height="20" rx="2" />
+        ))}
+        <path d="M700 172L800 131l100 41z" />
       </g>
-      <path
-        d="M120 104q40 0 40 32t-40 32"
-        stroke={CORAL}
-        strokeWidth="16"
-        fill="none"
-      />
-      <rect x="18" y="76" width="108" height="116" rx="24" fill={CORAL} />
-      <rect x="18" y="112" width="108" height="18" fill="#E9603F" />
-    </svg>
+    </Ridge>
   );
 }
 
-function Pencil() {
+function Pines() {
+  const pines: [number, number, number][] = [
+    [90, 290, 1],
+    [152, 296, 0.7],
+    [380, 284, 0.9],
+    [442, 280, 1.15],
+    [700, 268, 0.8],
+    [1010, 300, 1],
+    [1080, 304, 0.72],
+    [1300, 292, 1.1],
+    [1362, 286, 0.8],
+    [1520, 262, 1],
+  ];
   return (
-    <svg viewBox="0 0 120 420" className="block w-full">
-      <rect x="30" y="6" width="60" height="46" rx="16" fill={CORAL} />
-      <rect x="30" y="40" width="60" height="28" fill={LILAC} />
-      <rect x="30" y="66" width="60" height="276" fill={SUN} />
-      <rect x="50" y="66" width="20" height="276" fill="#F4B41A" />
-      <path d="M30 342h60l-30 72z" fill="#F7DDB8" />
-      <path d="M49 388h22l-11 26z" fill={INK} />
-    </svg>
+    <Ridge tone="hsl(var(--ridge-4))">
+      <path d="M0 420V230c260 70 520-50 800 10s540 60 800-30v210z" />
+      {pines.map(([x, base, k]) => (
+        <g key={x} transform={`translate(${x} ${base}) scale(${k})`}>
+          <path d="M-34 -30L0-104 34-30z" />
+          <path d="M-26 -74L0-136 26-74z" />
+          <path d="M-42 4L0-66 42 4z" />
+          <rect x="-5" width="10" height="30" />
+        </g>
+      ))}
+    </Ridge>
   );
 }
 
-/** A loose sheet of paper with a few lines on it. */
-function Sheet({ accent }: { accent: string }) {
+function NearRidge() {
+  const bushes: [number, number, number][] = [
+    [120, 206, 48],
+    [198, 218, 34],
+    [560, 232, 30],
+    [1338, 200, 36],
+    [1420, 186, 52],
+  ];
   return (
-    <svg viewBox="0 0 120 150" className="block w-full">
-      <rect
-        x="8"
-        y="10"
-        width="108"
-        height="136"
-        rx="10"
-        fill={INK}
-        opacity="0.16"
-      />
-      <rect width="108" height="136" rx="10" fill={PAPER} />
-      <rect x="16" y="20" width="52" height="9" rx="4.5" fill={accent} />
-      <rect x="16" y="44" width="76" height="7" rx="3.5" fill={LILAC} />
-      <rect x="16" y="62" width="60" height="7" rx="3.5" fill={LILAC} />
-      <rect x="16" y="80" width="72" height="7" rx="3.5" fill={LILAC} />
-      <rect x="16" y="104" width="40" height="7" rx="3.5" fill={LILAC} />
-    </svg>
-  );
-}
-
-function Pointer() {
-  return (
-    <svg viewBox="0 0 120 152" className="block w-full">
-      <path
-        d="M12 10v108l30-28 22 50 22-10-22-48h42z"
-        fill={PAPER}
-        stroke={INK}
-        strokeWidth="7"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function Plane() {
-  return (
-    <svg viewBox="0 0 260 140" className="block w-full">
-      <path
-        d="M6 126C40 96 60 132 96 104"
-        stroke={INK}
-        strokeWidth="4"
-        strokeLinecap="round"
-        strokeDasharray="2 12"
-        fill="none"
-        opacity="0.55"
-      />
-      <path d="M104 62l150-56-58 112-22-44z" fill={PAPER} />
-      <path d="M174 74l80-68-72 96z" fill={LILAC} />
-      <path d="M104 62l70 12 8 28z" fill="#CFC8FA" />
-    </svg>
+    <Ridge tone="hsl(var(--ridge-5))">
+      <path d="M0 420V200c240-70 460 50 760 20s560-110 840-20v220z" />
+      {bushes.map(([cx, cy, r]) => (
+        <circle key={cx} cx={cx} cy={cy} r={r} />
+      ))}
+      <rect x="1006" y="96" width="7" height="120" />
+      <rect x="990" y="88" width="39" height="12" rx="6" />
+      <circle cx="1009.5" cy="104" r="7" fill={SUN} />
+      <circle cx="1009.5" cy="104" r="22" fill={SUN} opacity="0.18" />
+    </Ridge>
   );
 }
 
@@ -508,7 +388,7 @@ export function Hero() {
         rawY.set(0);
       }}
     >
-      {/* Sky: sun, clouds and the furthest floating pieces. */}
+      {/* Sky: sun and clouds. */}
       <div className="absolute inset-x-0 bottom-0 h-[150vw] lg:h-[74%]">
         <Layer
           scene={scene}
@@ -546,152 +426,57 @@ export function Hero() {
         >
           <Cloud />
         </Layer>
-        <Layer
-          scene={scene}
-          speed={26}
-          depth={30}
-          order={3}
-          className="left-[16%] top-[3%] w-[30vw] lg:w-[15vw]"
-        >
-          <Plane />
-        </Layer>
 
-        {/* Far hills and what stands behind the nearer ridge. */}
+        {/* The landscape. Every object is drawn into its ridge, so the only
+            movement is one ridge sliding against the next. */}
         <Layer
           scene={scene}
           speed={24}
-          depth={10}
+          depth={6}
           order={1}
-          className="inset-x-[-4%] bottom-0 h-[84%]"
+          className="inset-x-[-4%] top-[12%]"
         >
-          <Hill
-            viewBox="0 0 1440 400"
-            fill="hsl(var(--hill-far))"
-            deep
-            className="h-full"
-            d="M0 150C170 60 340 30 540 96c200 66 330 6 520-22 170-25 300 30 380 70v256H0z"
-          />
+          <Mountains />
         </Layer>
         <Layer
           scene={scene}
           speed={17}
-          depth={26}
-          order={4}
-          className="left-[4%] bottom-[60%] w-[30vw] lg:left-[7%] lg:w-[14vw]"
-        >
-          <Books />
-        </Layer>
-        <Layer
-          scene={scene}
-          speed={19}
-          depth={22}
-          order={5}
-          className="right-[5%] bottom-[66%] hidden w-[8vw] lg:block"
-        >
-          <div className="rotate-[10deg]">
-            <Sheet accent={CORAL} />
-          </div>
-        </Layer>
-
-        {/* Nearer ridge and the main cast. */}
-        <Layer
-          scene={scene}
-          speed={11}
-          depth={16}
+          depth={10}
           order={2}
-          className="inset-x-[-4%] bottom-0 h-[68%]"
+          className="inset-x-[-4%] top-[23%]"
         >
-          <Hill
-            viewBox="0 0 1440 400"
-            fill="hsl(var(--hill-mid))"
-            deep
-            className="h-full"
-            d="M0 110c190 86 380-60 620-36 240 24 350 130 560 76 120-31 200-66 260-52v302H0z"
-          />
+          <Skyline />
         </Layer>
         <Layer
           scene={scene}
-          speed={4}
-          depth={40}
-          order={6}
-          className="left-[30%] bottom-[55%] w-[42vw] lg:left-[26%] lg:w-[23vw]"
+          speed={10}
+          depth={16}
+          order={3}
+          className="inset-x-[-4%] top-[34%]"
         >
-          <div className="-rotate-[4deg]">
-            <Laptop />
-          </div>
+          <Campus />
         </Layer>
         <Layer
           scene={scene}
-          speed={1}
-          depth={48}
-          order={7}
-          className="right-[3%] bottom-[50%] w-[34vw] lg:right-[19%] lg:w-[19vw]"
+          speed={3}
+          depth={24}
+          order={4}
+          className="inset-x-[-4%] top-[50%]"
         >
-          <div className="rotate-[3deg]">
-            <Chalkboard />
-          </div>
+          <Pines />
         </Layer>
         <Layer
           scene={scene}
           speed={-4}
-          depth={54}
-          order={8}
-          className="left-[7%] bottom-[25%] w-[30vw] lg:left-[13%] lg:w-[14vw]"
+          depth={34}
+          order={5}
+          className="inset-x-[-4%] top-[63%]"
         >
-          <div className="-rotate-[8deg]">
-            <Notebook />
-          </div>
-        </Layer>
-        <Layer
-          scene={scene}
-          speed={-7}
-          depth={60}
-          order={9}
-          className="right-[6%] bottom-[25%] w-[42vw] lg:right-[12%] lg:w-[21vw]"
-        >
-          <div className="rotate-[4deg]">
-            <Terminal />
-          </div>
-        </Layer>
-        <Layer
-          scene={scene}
-          speed={-5}
-          depth={50}
-          order={9}
-          className="left-[43%] bottom-[24%] hidden w-[8.5vw] lg:block"
-        >
-          <Mug />
-        </Layer>
-
-        {/* Loose paper drifting through the air. */}
-        <Layer
-          scene={scene}
-          speed={-12}
-          depth={70}
-          order={8}
-          className="left-[8%] top-[31%] w-[13vw] lg:left-[20%] lg:top-[20%] lg:w-[5.5vw]"
-        >
-          <div className="-rotate-[14deg]">
-            <Sheet accent={VIOLET} />
-          </div>
-        </Layer>
-        <Layer
-          scene={scene}
-          speed={-20}
-          depth={88}
-          order={9}
-          className="right-[40%] top-[14%] hidden w-[4.6vw] lg:block"
-        >
-          <div
-            aria-hidden
-            className="grid aspect-square rotate-[9deg] place-items-center bg-highlight font-mono text-[0.95vw] font-bold text-[#161336] shadow-[0_0.5vw_0_0_rgb(22_19_54/0.16)]"
-          >
-            TODO
-          </div>
+          <NearRidge />
         </Layer>
 
         {/* Ground: the colour of the next section, so the two join up. */}
-        <div className="absolute inset-x-0 bottom-[-1px] h-[17%]">
+        <div className="absolute inset-x-0 bottom-[-1px] h-[15%]">
           <Hill
             viewBox="0 0 1440 200"
             fill="hsl(var(--board))"
@@ -699,28 +484,6 @@ export function Hero() {
             d="M0 86C220 16 420 146 700 96c280-50 480 40 740-40v144H0z"
           />
         </div>
-
-        {/* Foreground: closest to the reader, so it moves the most. */}
-        <Layer
-          scene={scene}
-          speed={-30}
-          depth={120}
-          order={11}
-          className="left-[-3%] bottom-[-12%] w-[12vw] lg:left-[2%] lg:w-[8vw]"
-        >
-          <div className="rotate-[24deg]">
-            <Pencil />
-          </div>
-        </Layer>
-        <Layer
-          scene={scene}
-          speed={-36}
-          depth={130}
-          order={12}
-          className="right-[5%] bottom-[5%] w-[15vw] lg:right-[7%] lg:w-[6.5vw]"
-        >
-          <Pointer />
-        </Layer>
       </div>
 
       <div className="container relative flex flex-col items-center pt-12 text-center sm:pt-16 lg:pt-[9svh]">
