@@ -3,7 +3,6 @@ import Link from "next/link";
 import { Counter } from "@/components/motion/counter";
 import { ParallaxImage } from "@/components/motion/parallax-image";
 import { Reveal, RevealText } from "@/components/motion/reveal";
-import { CourseMap } from "@/components/site/course-map";
 import { CourseRail } from "@/components/site/course-rail";
 import { Hero } from "@/components/site/hero";
 import { Intro } from "@/components/site/intro";
@@ -129,17 +128,9 @@ export default async function HomePage() {
             label="Learning tracks"
             title="Five ways through the catalogue."
             mark="Five ways"
-            description="Each track is a line on the map: a sequence of courses that build on one another. Pick a stop, or follow a line to the end."
+            description="Each track is a sequence of courses that build on one another. Take one course or follow the whole path."
           />
-          {courses.length > 0 ? (
-            <div className="mt-12">
-              <CourseMap
-                courses={courses}
-                tracks={tracks.map((track) => track.name)}
-              />
-            </div>
-          ) : null}
-          <div className="mt-16">
+          <div className="mt-12">
             <TrackList tracks={tracks} />
           </div>
         </div>

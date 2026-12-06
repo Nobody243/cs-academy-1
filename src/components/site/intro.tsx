@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 type Point = [number, number];
 
-const POINTS = 220;
+const POINTS = 360;
 
 function arc(cx: number, cy: number, r: number, from: number, to: number) {
   const points: Point[] = [];
@@ -42,8 +42,10 @@ function resample(line: Point[]) {
 
 // Each drawing is one unbroken stroke on a 600 x 300 board.
 
+const BIT_LEVELS = [0, 1, 1, 0, 1, 0, 0, 1];
+
 const BITS: Point[] = (() => {
-  const levels = [0, 1, 1, 0, 1, 0, 0, 1];
+  const levels = BIT_LEVELS;
   const y = (level: number) => (level ? 105 : 195);
   const points: Point[] = [[60, y(levels[0])]];
   levels.forEach((level, i) => {
@@ -103,22 +105,18 @@ const CODE: Point[] = [
 const RING: Point[] = arc(300, 132, 62, 90, 450);
 
 const STAGES = [
-  {
-    label: "",
-    line: [
-      [60, 150],
-      [540, 150],
-    ] as Point[],
-  },
-  { label: "bits", line: BITS },
-  { label: "logic", line: GATE },
-  { label: "structures", line: TREE },
-  { label: "networks", line: NET },
-  { label: "code", line: CODE },
-  { label: "", line: RING },
-].map((stage) => ({ label: stage.label, points: resample(stage.line) }));
+  [
+    [60, 150],
+    [540, 150],
+  ] as Point[],
+  BITS,
+  GATE,
+  TREE,
+  NET,
+  CODE,
+  RING,
+].map(resample);
 
-const TOPICS = STAGES.filter((stage) => stage.label).length;
 const LAST = STAGES.length - 1;
 
 const DRAW = 420;
@@ -147,6 +145,7 @@ export function Intro() {
   const [stage, setStage] = useState(0);
   const [leaving, setLeaving] = useState(false);
   const path = useRef<SVGPathElement>(null);
+  const glow = useRef<SVGPathElement>(null);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -181,17 +180,24 @@ export function Intro() {
       const elapsed = now - start;
       let k = 0;
       while (k < LAST && elapsed >= formed[k + 1]) k += 1;
-      const from = STAGES[k].points;
-      if (k === LAST || elapsed < formed[k] + HOLD) {
-        path.current?.setAttribute("d", toPath(from));
+      const from = STAGES[k];
+      let d: string;
+      if (elapsed < DRAW) {
+        // The line first draws itself from left to right.
+        const reach = 60 + 480 * ease(elapsed / DRAW);
+        d = `M60 150L${reach.toFixed(1)} 150`;
+      } else if (k === LAST || elapsed < formed[k] + HOLD) {
+        d = toPath(from);
       } else {
-        const to = STAGES[k + 1].points;
+        const to = STAGES[k + 1];
         const t = ease((elapsed - formed[k] - HOLD) / MORPH);
         for (let i = 0; i < current.length; i += 1) {
           current[i] = from[i] + (to[i] - from[i]) * t;
         }
-        path.current?.setAttribute("d", toPath(current));
+        d = toPath(current);
       }
+      path.current?.setAttribute("d", d);
+      glow.current?.setAttribute("d", d);
       if (elapsed < end + 40) frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
@@ -204,7 +210,6 @@ export function Intro() {
 
   if (done) return null;
 
-  const label = STAGES[stage].label;
   const closed = stage === LAST;
 
   return (
@@ -215,6 +220,55 @@ export function Intro() {
     >
       <div className="intro-thread-stage">
         <svg viewBox="0 0 600 300" className="intro-thread-board">
+          <defs>
+            <linearGradient
+              id="intro-thread-ink"
+              gradientUnits="userSpaceOnUse"
+              x1="60"
+              y1="0"
+              x2="540"
+              y2="0"
+            >
+              <stop offset="0" stopColor="#FFC933" />
+              <stop offset="0.55" stopColor="#FF7A59" />
+              <stop offset="1" stopColor="#9D92F5" />
+            </linearGradient>
+          </defs>
+
+          {/* What the line has already been stays behind as a faint trace. */}
+          {STAGES.slice(1, LAST).map((points, index) => (
+            <path
+              key={index}
+              className="intro-thread-ghost"
+              data-on={stage > index + 1 && !closed}
+              d={toPath(points)}
+            />
+          ))}
+
+          {/* Bits: the value each pulse carries. */}
+          <g className="intro-thread-extra" data-on={stage === 1}>
+            {BIT_LEVELS.map((bit, i) => (
+              <text
+                key={i}
+                className="intro-thread-bit"
+                data-high={bit === 1}
+                x={90 + i * 60}
+                y="262"
+                textAnchor="middle"
+              >
+                {bit}
+              </text>
+            ))}
+          </g>
+
+          {/* Logic: the body of the gate, its two inputs and its output. */}
+          <g className="intro-thread-extra" data-on={stage === 2}>
+            <path
+              className="intro-thread-fill"
+              d="M220 80H300A70 70 0 0 1 300 220H220Z"
+            />
+          </g>
+
           <circle
             className="intro-thread-disc"
             data-on={closed}
@@ -222,22 +276,55 @@ export function Intro() {
             cy="132"
             r="50"
           />
-          <path
-            ref={path}
-            className="intro-thread-line"
-            pathLength={1}
-            d={toPath(STAGES[0].points)}
-          />
-          <g className="intro-thread-dots" data-on={stage === 3}>
-            {TREE_NODES.map(([cx, cy]) => (
-              <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="7" />
+          <path ref={glow} className="intro-thread-glow" d="M60 150L60 150" />
+          <path ref={path} className="intro-thread-line" d="M60 150L60 150" />
+
+          <g className="intro-thread-extra" data-on={stage === 2}>
+            <circle className="intro-thread-node" cx="60" cy="110" r="7" />
+            <circle className="intro-thread-node" cx="60" cy="190" r="7" />
+            <circle
+              className="intro-thread-node"
+              data-solid
+              cx="540"
+              cy="150"
+              r="8"
+            />
+          </g>
+          <g className="intro-thread-extra" data-on={stage === 3}>
+            {TREE_NODES.map(([cx, cy], i) => (
+              <circle
+                key={`${cx}-${cy}`}
+                className="intro-thread-node"
+                data-solid={i === 0 ? true : undefined}
+                cx={cx}
+                cy={cy}
+                r={i === 0 ? 10 : 8}
+              />
             ))}
           </g>
-          <g className="intro-thread-dots" data-on={stage === 4}>
-            {NET_NODES.map(([cx, cy]) => (
-              <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="7" />
+          <g className="intro-thread-extra" data-on={stage === 4}>
+            {NET_NODES.map(([cx, cy], i) => (
+              <circle
+                key={`${cx}-${cy}`}
+                className="intro-thread-node"
+                data-solid={i === NET_NODES.length - 1 ? true : undefined}
+                cx={cx}
+                cy={cy}
+                r={i === NET_NODES.length - 1 ? 11 : 8}
+              />
             ))}
           </g>
+          <g className="intro-thread-extra" data-on={stage === 5}>
+            <rect
+              className="intro-thread-cursor"
+              x="452"
+              y="190"
+              width="15"
+              height="30"
+              rx="2"
+            />
+          </g>
+
           <text
             className="intro-thread-cs display"
             data-on={closed}
@@ -250,17 +337,7 @@ export function Intro() {
         </svg>
         <div className="intro-thread-caption">
           {closed ? (
-            <p key="name" className="intro-thread-name display">
-              CS Academy
-            </p>
-          ) : label ? (
-            <p key={label} className="intro-thread-label">
-              <span>
-                {String(stage).padStart(2, "0")} /{" "}
-                {String(TOPICS).padStart(2, "0")}
-              </span>
-              <span>{label}</span>
-            </p>
+            <p className="intro-thread-name display">CS Academy</p>
           ) : null}
         </div>
       </div>
