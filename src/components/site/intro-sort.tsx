@@ -25,9 +25,6 @@ const SWAPS = (() => {
 type Phase = "sort" | "sorted" | "cover" | "reveal";
 
 /**
- * Backup intro, not mounted at the moment. To use it, render <SortIntro />
- * in place of <Intro /> on the home page.
- *
  * The opening of the home page: a row of bars is put in order by a selection
  * sort, one swap at a time, the way it is drawn on the board in a first
  * algorithms class. Once sorted, the bars turn into columns that sweep over
