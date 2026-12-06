@@ -202,82 +202,123 @@ html.lenis body {
   overscroll-behavior: contain;
 }
 
-/* Opening scene on the first load of a visit. See components/site/intro.tsx. */
+/* Opening scene on each load of the home page. See components/site/intro.tsx. */
 .intro {
   position: fixed;
   inset: 0;
   z-index: 200;
-  background: linear-gradient(
-    to bottom,
-    hsl(var(--sky-1)) 0%,
-    hsl(var(--sky-2)) 45%,
-    hsl(var(--sky-3)) 100%
-  );
-  animation: intro-lift 0.9s cubic-bezier(0.76, 0, 0.24, 1) 1.55s forwards;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #161336;
+  color: #fffdf8;
+  animation: intro-out 0.6s ease 2.15s forwards;
 }
 [data-intro="seen"] .intro {
   display: none;
 }
-.intro-word {
-  position: absolute;
-  inset-inline: 0;
-  top: 16%;
-  text-align: center;
-  font-size: clamp(2.4rem, 7vw, 6rem);
-  color: hsl(var(--foreground));
-  animation: intro-word 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+.intro-stage {
+  display: grid;
+  justify-items: center;
+  gap: clamp(1rem, 2.4vw, 1.75rem);
 }
-.intro-sun {
-  position: absolute;
-  left: 50%;
-  top: 34%;
-  width: clamp(9rem, 22vw, 17rem);
+.intro-mark {
+  position: relative;
+  display: grid;
+  width: clamp(5rem, 11vw, 7.5rem);
   aspect-ratio: 1;
+  place-items: center;
+}
+.intro-disc {
+  position: absolute;
+  inset: 12%;
   border-radius: 9999px;
-  background: hsl(var(--highlight));
-  box-shadow:
-    0 0 0 2.5vw hsl(var(--highlight) / 0.2),
-    0 0 0 6vw hsl(var(--highlight) / 0.09);
-  animation: intro-sun 1.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+  background: #ffc933;
+  animation:
+    intro-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s both,
+    intro-swell 0.85s cubic-bezier(0.7, 0, 0.84, 0) 1.4s forwards;
 }
-.intro-ridge {
+.intro-cs {
+  position: relative;
+  font-size: clamp(1.9rem, 4.2vw, 2.9rem);
+  line-height: 1;
+  color: #161336;
+  animation:
+    intro-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.16s both,
+    intro-gone 0.25s ease 1.3s forwards;
+}
+.intro-ring {
   position: absolute;
-  inset-inline: 0;
-  bottom: 0;
-  width: 100%;
-  animation: intro-ridge 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  inset: 0;
+  transform: rotate(-90deg);
+  fill: none;
+  stroke: #ffc933;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  animation:
+    intro-draw 0.95s cubic-bezier(0.65, 0, 0.35, 1) 0.35s both,
+    intro-gone 0.25s ease 1.3s forwards;
 }
-.intro-edge {
-  position: absolute;
-  inset-inline: 0;
-  top: calc(100% - 1px);
-  width: 100%;
-  height: clamp(3rem, 9vw, 7rem);
-  fill: hsl(var(--ridge-5));
+.intro-word {
+  overflow: hidden;
+  padding-bottom: 0.12em;
+  font-size: clamp(2.2rem, 6vw, 4.5rem);
+  line-height: 1;
+  animation: intro-gone 0.3s ease 1.25s forwards;
 }
-@keyframes intro-lift {
+.intro-word > span {
+  display: block;
+  animation: intro-rise 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.45s both;
+}
+.intro-line {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgb(255 253 248 / 0.6);
+  animation:
+    intro-fade 0.6s ease 0.8s both,
+    intro-gone 0.3s ease 1.25s forwards;
+}
+@keyframes intro-out {
   to {
-    transform: translateY(-125%);
+    opacity: 0;
     visibility: hidden;
   }
 }
-@keyframes intro-word {
+@keyframes intro-pop {
   from {
     opacity: 0;
-    transform: translateY(1.2rem);
+    transform: scale(0.3);
   }
 }
-@keyframes intro-sun {
+@keyframes intro-swell {
+  to {
+    transform: scale(48);
+  }
+}
+@keyframes intro-draw {
   from {
-    transform: translate(-50%, 70vh);
+    stroke-dashoffset: 1;
   }
   to {
-    transform: translate(-50%, 0);
+    stroke-dashoffset: 0;
   }
 }
-@keyframes intro-ridge {
+@keyframes intro-rise {
   from {
-    transform: translateY(100%);
+    transform: translateY(110%);
+  }
+}
+@keyframes intro-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes intro-gone {
+  to {
+    opacity: 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {
