@@ -119,9 +119,9 @@ const STAGES = [
 
 const LAST = STAGES.length - 1;
 
-const DRAW = 420;
-const MORPH = 360;
-const HOLD = 230;
+const DRAW = 280;
+const MORPH = 400;
+const HOLD = 130;
 
 const toPath = (points: number[]) => {
   let d = `M${points[0].toFixed(1)} ${points[1].toFixed(1)}`;
@@ -131,8 +131,8 @@ const toPath = (points: number[]) => {
   return d;
 };
 
-const ease = (t: number) =>
-  t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+/** Sine ease: no sudden start or stop, so one shape flows into the next. */
+const ease = (t: number) => -(Math.cos(Math.PI * t) - 1) / 2;
 
 /**
  * The opening of the home page: one line that never lifts off the board and
@@ -146,6 +146,10 @@ export function Intro() {
   const [leaving, setLeaving] = useState(false);
   const path = useRef<SVGPathElement>(null);
   const glow = useRef<SVGPathElement>(null);
+  const pulse = useRef<SVGPathElement>(null);
+  const shell = useRef<HTMLDivElement>(null);
+  const disc = useRef<SVGCircleElement>(null);
+  const [detail, setDetail] = useState<number | null>(null);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -167,11 +171,31 @@ export function Intro() {
     // Stage k is fully formed at formed[k] and starts to change HOLD later.
     const formed = STAGES.map((_, k) => DRAW + k * (MORPH + HOLD));
     formed.forEach((time, k) => {
-      if (k > 0) at(time - MORPH * 0.45, () => setStage(k));
+      if (k === 0) return;
+      at(time - 70, () => {
+        setStage(k);
+        setDetail(k);
+      });
+      // The extras of a shape leave as the line starts to move on.
+      if (k < LAST) at(time + HOLD + 30, () => setDetail(null));
     });
     const end = formed[LAST];
-    at(end + 780, () => setLeaving(true));
-    at(end + 1480, finish);
+    at(end + 680, () => {
+      // Open the screen like an iris, starting from the logo.
+      const box = disc.current?.getBoundingClientRect();
+      if (box && shell.current) {
+        shell.current.style.setProperty(
+          "--hx",
+          `${box.left + box.width / 2}px`,
+        );
+        shell.current.style.setProperty(
+          "--hy",
+          `${box.top + box.height / 2}px`,
+        );
+      }
+      setLeaving(true);
+    });
+    at(end + 1620, finish);
 
     const start = performance.now();
     const current = new Array<number>(POINTS * 2);
@@ -198,6 +222,7 @@ export function Intro() {
       }
       path.current?.setAttribute("d", d);
       glow.current?.setAttribute("d", d);
+      pulse.current?.setAttribute("d", d);
       if (elapsed < end + 40) frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
@@ -214,6 +239,7 @@ export function Intro() {
 
   return (
     <div
+      ref={shell}
       aria-hidden
       className="intro intro-thread"
       data-phase={leaving ? "out" : "play"}
@@ -235,18 +261,8 @@ export function Intro() {
             </linearGradient>
           </defs>
 
-          {/* What the line has already been stays behind as a faint trace. */}
-          {STAGES.slice(1, LAST).map((points, index) => (
-            <path
-              key={index}
-              className="intro-thread-ghost"
-              data-on={stage > index + 1 && !closed}
-              d={toPath(points)}
-            />
-          ))}
-
           {/* Bits: the value each pulse carries. */}
-          <g className="intro-thread-extra" data-on={stage === 1}>
+          <g className="intro-thread-extra" data-on={detail === 1}>
             {BIT_LEVELS.map((bit, i) => (
               <text
                 key={i}
@@ -262,7 +278,7 @@ export function Intro() {
           </g>
 
           {/* Logic: the body of the gate, its two inputs and its output. */}
-          <g className="intro-thread-extra" data-on={stage === 2}>
+          <g className="intro-thread-extra" data-on={detail === 2}>
             <path
               className="intro-thread-fill"
               d="M220 80H300A70 70 0 0 1 300 220H220Z"
@@ -270,6 +286,7 @@ export function Intro() {
           </g>
 
           <circle
+            ref={disc}
             className="intro-thread-disc"
             data-on={closed}
             cx="300"
@@ -278,8 +295,16 @@ export function Intro() {
           />
           <path ref={glow} className="intro-thread-glow" d="M60 150L60 150" />
           <path ref={path} className="intro-thread-line" d="M60 150L60 150" />
+          {/* A point of light that keeps running along the line. */}
+          <path
+            ref={pulse}
+            className="intro-thread-pulse"
+            data-on={!closed}
+            pathLength={1}
+            d="M60 150L60 150"
+          />
 
-          <g className="intro-thread-extra" data-on={stage === 2}>
+          <g className="intro-thread-extra" data-on={detail === 2}>
             <circle className="intro-thread-node" cx="60" cy="110" r="7" />
             <circle className="intro-thread-node" cx="60" cy="190" r="7" />
             <circle
@@ -290,7 +315,7 @@ export function Intro() {
               r="8"
             />
           </g>
-          <g className="intro-thread-extra" data-on={stage === 3}>
+          <g className="intro-thread-extra" data-on={detail === 3}>
             {TREE_NODES.map(([cx, cy], i) => (
               <circle
                 key={`${cx}-${cy}`}
@@ -302,7 +327,7 @@ export function Intro() {
               />
             ))}
           </g>
-          <g className="intro-thread-extra" data-on={stage === 4}>
+          <g className="intro-thread-extra" data-on={detail === 4}>
             {NET_NODES.map(([cx, cy], i) => (
               <circle
                 key={`${cx}-${cy}`}
@@ -314,7 +339,7 @@ export function Intro() {
               />
             ))}
           </g>
-          <g className="intro-thread-extra" data-on={stage === 5}>
+          <g className="intro-thread-extra" data-on={detail === 5}>
             <rect
               className="intro-thread-cursor"
               x="452"

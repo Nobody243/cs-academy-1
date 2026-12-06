@@ -316,24 +316,32 @@ html.lenis body {
 }
 
 /* One-line intro: bits, logic, structures, networks, code. See site/intro.tsx. */
+@property --intro-hole {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: -2px;
+}
 .intro-thread {
   animation-delay: 10s;
-  transition: transform 0.65s cubic-bezier(0.76, 0, 0.24, 1);
-}
-.intro-thread::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(
-    rgb(255 253 248 / 0.16) 1px,
-    transparent 1.5px
+  background: radial-gradient(
+    120% 95% at 50% 42%,
+    #2c1c72 0%,
+    #17103f 46%,
+    #0a081e 100%
   );
-  background-size: 28px 28px;
+  -webkit-mask-image: radial-gradient(
+    circle at var(--hx, 50%) var(--hy, 45%),
+    transparent var(--intro-hole),
+    #000 calc(var(--intro-hole) + 1.5px)
+  );
   mask-image: radial-gradient(
-    ellipse 70% 62% at 50% 46%,
-    black 20%,
-    transparent 100%
+    circle at var(--hx, 50%) var(--hy, 45%),
+    transparent var(--intro-hole),
+    #000 calc(var(--intro-hole) + 1.5px)
   );
+  transition:
+    --intro-hole 0.9s cubic-bezier(0.7, 0, 0.3, 1),
+    opacity 0.3s ease 0.62s;
 }
 .intro-thread::after {
   content: "";
@@ -345,13 +353,14 @@ html.lenis body {
   transform: translate(-50%, -50%);
   background: radial-gradient(
     closest-side,
-    rgb(108 92 231 / 0.34),
+    rgb(255 122 89 / 0.16),
     transparent
   );
   pointer-events: none;
 }
 .intro-thread[data-phase="out"] {
-  transform: translateY(-101%);
+  --intro-hole: 150vmax;
+  opacity: 0;
 }
 .intro-thread-stage {
   position: relative;
@@ -365,8 +374,7 @@ html.lenis body {
   overflow: visible;
 }
 .intro-thread-line,
-.intro-thread-glow,
-.intro-thread-ghost {
+.intro-thread-glow {
   fill: none;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -383,28 +391,32 @@ html.lenis body {
   filter: blur(9px);
   animation: intro-thread-in 0.5s ease 0.2s both;
 }
-.intro-thread-ghost {
+.intro-thread-pulse {
+  fill: none;
   stroke: #fffdf8;
-  stroke-width: 1.5;
-  stroke-dasharray: 2 7;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 0.07 0.93;
   opacity: 0;
-  transition: opacity 0.5s ease;
+  filter: drop-shadow(0 0 5px #fffdf8);
+  transition: opacity 0.3s ease;
+  animation: intro-thread-run 1.15s linear infinite;
 }
-.intro-thread-ghost[data-on="true"] {
-  opacity: 0.2;
+.intro-thread-pulse[data-on="true"] {
+  opacity: 0.95;
 }
 .intro-thread-extra,
 .intro-thread-disc,
 .intro-thread-cs {
   opacity: 0;
-  transition: opacity 0.22s ease;
+  transition: opacity 0.26s ease;
 }
 .intro-thread-extra[data-on="true"] {
   opacity: 1;
-  transition-delay: 0.16s;
+  transition-duration: 0.14s;
 }
 .intro-thread-node {
-  fill: #161336;
+  fill: #17103f;
   stroke: #fffdf8;
   stroke-width: 3.5;
   vector-effect: non-scaling-stroke;
@@ -435,8 +447,8 @@ html.lenis body {
   transform-origin: center;
   transform: scale(0.4);
   transition:
-    opacity 0.3s ease 0.2s,
-    transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s;
+    opacity 0.22s ease 0.04s,
+    transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) 0.04s;
 }
 .intro-thread-disc[data-on="true"] {
   opacity: 1;
@@ -445,7 +457,7 @@ html.lenis body {
 .intro-thread-cs {
   fill: #161336;
   font-size: 44px;
-  transition-delay: 0.32s;
+  transition-delay: 0.14s;
 }
 .intro-thread-cs[data-on="true"] {
   opacity: 1;
@@ -458,11 +470,19 @@ html.lenis body {
 .intro-thread-name {
   font-size: clamp(2rem, 5.4vw, 3.8rem);
   line-height: 1;
-  animation: intro-thread-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+  animation: intro-thread-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
 }
 @keyframes intro-thread-in {
   from {
     opacity: 0;
+  }
+}
+@keyframes intro-thread-run {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
   }
 }
 @keyframes intro-thread-blink {
