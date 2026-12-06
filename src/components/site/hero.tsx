@@ -21,11 +21,12 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 // through CSS variables; the objects keep these in both themes.
 const INK = "#161336";
 const VIOLET = "#6C5CE7";
-const VIOLET_DEEP = "#4B3FC4";
 const LILAC = "#E4DFFF";
 const SUN = "#FFC933";
 const CORAL = "#FF7A59";
 const PAPER = "#FFFDF8";
+const WOOD = "#F3BE7C";
+const WOOD_DEEP = "#DC9C52";
 
 type Scene = {
   pointerX: MotionValue<number>;
@@ -124,49 +125,36 @@ function Cloud({ className }: { className?: string }) {
   );
 }
 
-function CodeWindow() {
+function Laptop() {
   const lines: [number, number, number, string][] = [
-    [24, 64, 92, VIOLET],
-    [126, 64, 58, CORAL],
-    [46, 88, 118, LILAC],
-    [174, 88, 72, SUN],
-    [46, 112, 78, CORAL],
-    [134, 112, 112, LILAC],
-    [24, 136, 58, VIOLET],
-    [24, 172, 142, LILAC],
-    [176, 172, 52, SUN],
-    [46, 196, 104, VIOLET],
+    [60, 34, 86, VIOLET],
+    [154, 34, 54, CORAL],
+    [80, 56, 110, LILAC],
+    [198, 56, 66, SUN],
+    [80, 78, 72, CORAL],
+    [160, 78, 104, LILAC],
+    [60, 100, 54, VIOLET],
+    [60, 130, 132, LILAC],
+    [200, 130, 48, SUN],
+    [80, 152, 96, VIOLET],
   ];
   return (
-    <svg viewBox="0 0 340 250" className="block w-full">
-      <rect
-        x="14"
-        y="16"
-        width="320"
-        height="230"
-        rx="20"
-        fill={INK}
-        opacity="0.22"
-      />
-      <rect width="320" height="230" rx="20" fill={PAPER} />
-      <path
-        d="M0 20a20 20 0 0 1 20-20h280a20 20 0 0 1 20 20v22H0z"
-        fill={LILAC}
-      />
-      <circle cx="24" cy="21" r="6.5" fill={CORAL} />
-      <circle cx="45" cy="21" r="6.5" fill={SUN} />
-      <circle cx="66" cy="21" r="6.5" fill={VIOLET} />
+    <svg viewBox="0 0 360 240" className="block w-full">
+      <rect x="30" width="300" height="200" rx="16" fill={INK} />
+      <rect x="42" y="12" width="276" height="176" rx="7" fill={PAPER} />
       {lines.map(([x, y, w, fill]) => (
         <rect
           key={`${x}-${y}`}
           x={x}
           y={y}
           width={w}
-          height="11"
-          rx="5.5"
+          height="10"
+          rx="5"
           fill={fill}
         />
       ))}
+      <rect y="204" width="360" height="24" rx="12" fill={LILAC} />
+      <rect x="146" y="204" width="68" height="9" rx="4.5" fill="#CFC8FA" />
     </svg>
   );
 }
@@ -207,160 +195,199 @@ function Terminal() {
   );
 }
 
-function Robot() {
-  return (
-    <svg viewBox="0 0 220 300" className="block w-full">
-      <path
-        d="M58 190Q20 172 22 122"
-        stroke={VIOLET}
-        strokeWidth="18"
-        strokeLinecap="round"
-        fill="none"
-      />
-      <circle cx="22" cy="112" r="15" fill={SUN} />
-      <path
-        d="M162 192Q198 212 190 248"
-        stroke={VIOLET}
-        strokeWidth="18"
-        strokeLinecap="round"
-        fill="none"
-      />
-      <circle cx="190" cy="252" r="14" fill={SUN} />
-      <rect x="76" y="262" width="24" height="34" rx="9" fill={VIOLET_DEEP} />
-      <rect x="120" y="262" width="24" height="34" rx="9" fill={VIOLET_DEEP} />
-      <rect x="52" y="160" width="116" height="112" rx="30" fill={PAPER} />
-      <rect x="78" y="188" width="64" height="42" rx="12" fill={LILAC} />
-      <circle cx="110" cy="209" r="10" fill={CORAL} />
-      <rect x="96" y="146" width="28" height="18" fill={VIOLET_DEEP} />
-      <path d="M110 44V18" stroke={INK} strokeWidth="6" strokeLinecap="round" />
-      <circle cx="110" cy="14" r="11" fill={CORAL} />
-      <rect x="24" y="80" width="18" height="34" rx="9" fill={VIOLET_DEEP} />
-      <rect x="178" y="80" width="18" height="34" rx="9" fill={VIOLET_DEEP} />
-      <rect x="38" y="44" width="144" height="106" rx="32" fill={VIOLET} />
-      <rect x="55" y="62" width="110" height="70" rx="22" fill={INK} />
-      <circle cx="88" cy="92" r="9" fill={SUN} />
-      <circle cx="132" cy="92" r="9" fill={SUN} />
-      <path
-        d="M93 111Q110 125 127 111"
-        stroke={SUN}
-        strokeWidth="5"
-        strokeLinecap="round"
-        fill="none"
-      />
-    </svg>
-  );
-}
-
-function Tree() {
+/** A chalkboard on an easel, with a search tree and its cost worked out. */
+function Chalkboard() {
   const edges: [number, number, number, number][] = [
-    [130, 34, 70, 104],
-    [130, 34, 190, 104],
-    [70, 104, 36, 178],
-    [70, 104, 104, 178],
-    [190, 104, 224, 178],
+    [92, 66, 62, 112],
+    [92, 66, 122, 112],
+    [62, 112, 44, 158],
+    [62, 112, 80, 158],
   ];
-  const nodes: [number, number, number, string, string][] = [
-    [130, 34, 26, SUN, "8"],
-    [70, 104, 24, CORAL, "3"],
-    [190, 104, 24, VIOLET, "10"],
-    [36, 178, 21, PAPER, "1"],
-    [104, 178, 21, PAPER, "6"],
-    [224, 178, 21, PAPER, "14"],
+  const nodes: [number, number][] = [
+    [62, 112],
+    [122, 112],
+    [44, 158],
+    [80, 158],
   ];
   return (
-    <svg viewBox="0 0 260 210" className="block w-full">
-      {edges.map(([x1, y1, x2, y2]) => (
+    <svg viewBox="0 0 300 336" className="block w-full">
+      <g stroke={WOOD_DEEP} strokeWidth="13" strokeLinecap="round">
+        <path d="M74 236L42 326" />
+        <path d="M226 236l32 90" />
+      </g>
+      <rect x="8" y="8" width="284" height="226" rx="14" fill={WOOD} />
+      <rect x="22" y="22" width="256" height="198" rx="7" fill={INK} />
+      <g stroke={PAPER} strokeWidth="3.5" strokeLinecap="round" fill="none">
+        {edges.map(([x1, y1, x2, y2]) => (
+          <path key={`${x2}-${y2}`} d={`M${x1} ${y1}L${x2} ${y2}`} />
+        ))}
+        {nodes.map(([cx, cy]) => (
+          <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="12" fill={INK} />
+        ))}
+        <path d="M160 116q14-10 28 0t28 0 28 0" opacity="0.7" />
         <path
-          key={`${x1}-${x2}-${y2}`}
-          d={`M${x1} ${y1}L${x2} ${y2}`}
-          stroke={INK}
-          strokeWidth="5"
-          strokeLinecap="round"
+          d="M168 196v-34M194 196v-58M220 196v-22M246 196v-46"
+          stroke={CORAL}
+          strokeWidth="11"
         />
-      ))}
-      {nodes.map(([cx, cy, r, fill, label]) => (
-        <g key={label}>
-          <circle cx={cx} cy={cy} r={r} fill={fill} />
-          <text
-            x={cx}
-            y={cy + 7}
-            textAnchor="middle"
-            fontFamily="ui-monospace, Menlo, Consolas, monospace"
-            fontSize="19"
-            fontWeight="700"
-            fill={fill === VIOLET ? PAPER : INK}
-          >
-            {label}
-          </text>
-        </g>
-      ))}
+      </g>
+      <circle cx="92" cy="66" r="14" fill={SUN} />
+      <text
+        x="158"
+        y="96"
+        fontFamily="ui-monospace, Menlo, Consolas, monospace"
+        fontSize="23"
+        fontWeight="700"
+        fill={SUN}
+      >
+        O(log n)
+      </text>
+      <rect x="2" y="228" width="296" height="16" rx="8" fill={WOOD_DEEP} />
+      <rect x="196" y="221" width="30" height="9" rx="4.5" fill={PAPER} />
     </svg>
   );
 }
 
-function Cap() {
-  return (
-    <svg viewBox="0 0 210 150" className="block w-full">
-      <path d="M52 76v38q50 30 100 0V76z" fill="#2A2466" />
-      <path d="M102 8l92 46-92 46L10 54z" fill={INK} />
-      <path d="M194 54v50" stroke={SUN} strokeWidth="5" strokeLinecap="round" />
-      <circle cx="194" cy="112" r="10" fill={SUN} />
-    </svg>
-  );
-}
-
+/** Three textbooks with a mortarboard resting on top. */
 function Books() {
   return (
-    <svg viewBox="0 0 220 150" className="block w-full">
-      <rect x="10" y="104" width="200" height="40" rx="9" fill={CORAL} />
+    <svg viewBox="0 0 230 250" className="block w-full">
+      <rect x="14" y="204" width="204" height="42" rx="9" fill={CORAL} />
       <rect
-        x="30"
-        y="121"
+        x="34"
+        y="221"
         width="64"
         height="7"
         rx="3.5"
         fill={PAPER}
         opacity="0.85"
       />
-      <rect x="26" y="60" width="182" height="40" rx="9" fill={VIOLET} />
-      <rect x="126" y="77" width="60" height="7" rx="3.5" fill={SUN} />
-      <rect x="4" y="16" width="172" height="40" rx="9" fill={PAPER} />
-      <rect x="24" y="33" width="74" height="7" rx="3.5" fill={VIOLET} />
+      <rect x="30" y="158" width="186" height="42" rx="9" fill={VIOLET} />
+      <rect x="132" y="175" width="60" height="7" rx="3.5" fill={SUN} />
+      <rect x="8" y="112" width="176" height="42" rx="9" fill={PAPER} />
+      <rect x="28" y="129" width="74" height="7" rx="3.5" fill={VIOLET} />
+      <g transform="translate(6 8) scale(0.86)">
+        <path d="M52 76v38q50 30 100 0V76z" fill="#2A2466" />
+        <path d="M102 8l92 46-92 46L10 54z" fill={INK} />
+        <path
+          d="M194 54v50"
+          stroke={SUN}
+          strokeWidth="5"
+          strokeLinecap="round"
+        />
+        <circle cx="194" cy="112" r="10" fill={SUN} />
+      </g>
     </svg>
   );
 }
 
-function Chip() {
-  const pins = [44, 72, 100];
+function Notebook() {
+  const rows = [54, 82, 138, 166, 194];
   return (
-    <svg viewBox="0 0 160 160" className="block w-full">
-      {pins.map((p) => (
-        <g key={p} fill={SUN}>
-          <rect x={p} y="6" width="14" height="26" rx="5" />
-          <rect x={p} y="128" width="14" height="26" rx="5" />
-          <rect x="6" y={p} width="26" height="14" rx="5" />
-          <rect x="128" y={p} width="26" height="14" rx="5" />
-        </g>
+    <svg viewBox="0 0 236 270" className="block w-full">
+      <rect
+        x="30"
+        y="18"
+        width="200"
+        height="246"
+        rx="14"
+        fill={INK}
+        opacity="0.22"
+      />
+      <rect x="20" y="6" width="200" height="246" rx="14" fill={PAPER} />
+      {rows.map((y, i) => (
+        <rect
+          key={y}
+          x="52"
+          y={y}
+          width={i % 2 ? 108 : 140}
+          height="9"
+          rx="4.5"
+          fill={LILAC}
+        />
       ))}
-      <rect x="26" y="26" width="108" height="108" rx="20" fill={INK} />
-      <rect x="52" y="52" width="56" height="56" rx="12" fill={VIOLET} />
-      <circle cx="80" cy="80" r="9" fill={SUN} />
+      <rect x="46" y="101" width="132" height="22" rx="5" fill={SUN} />
+      <rect
+        x="52"
+        y="108"
+        width="96"
+        height="9"
+        rx="4.5"
+        fill={INK}
+        opacity="0.8"
+      />
+      <path
+        d="M150 214l14 14 30-34"
+        stroke={CORAL}
+        strokeWidth="9"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        fill="none"
+      />
+      {[30, 62, 94, 126, 158, 190, 222].map((y) => (
+        <rect key={y} x="8" y={y} width="26" height="10" rx="5" fill={INK} />
+      ))}
     </svg>
   );
 }
 
-function Coil() {
+function Mug() {
   return (
-    <svg
-      viewBox="0 0 240 360"
-      className="block w-full"
-      fill="none"
-      stroke={CORAL}
-      strokeWidth="24"
-    >
-      {[0, 1, 2, 3, 4, 5].map((i) => (
-        <ellipse key={i} cx="120" cy={52 + i * 50} rx="96" ry="36" />
-      ))}
+    <svg viewBox="0 0 170 200" className="block w-full">
+      <g
+        stroke="hsl(var(--cloud))"
+        strokeWidth="7"
+        strokeLinecap="round"
+        fill="none"
+        opacity="0.9"
+      >
+        <path d="M52 56q-12-14 0-26t0-24" />
+        <path d="M88 60q-12-14 0-26t0-24" />
+      </g>
+      <path
+        d="M120 104q40 0 40 32t-40 32"
+        stroke={CORAL}
+        strokeWidth="16"
+        fill="none"
+      />
+      <rect x="18" y="76" width="108" height="116" rx="24" fill={CORAL} />
+      <rect x="18" y="112" width="108" height="18" fill="#E9603F" />
+    </svg>
+  );
+}
+
+function Pencil() {
+  return (
+    <svg viewBox="0 0 120 420" className="block w-full">
+      <rect x="30" y="6" width="60" height="46" rx="16" fill={CORAL} />
+      <rect x="30" y="40" width="60" height="28" fill={LILAC} />
+      <rect x="30" y="66" width="60" height="276" fill={SUN} />
+      <rect x="50" y="66" width="20" height="276" fill="#F4B41A" />
+      <path d="M30 342h60l-30 72z" fill="#F7DDB8" />
+      <path d="M49 388h22l-11 26z" fill={INK} />
+    </svg>
+  );
+}
+
+/** A loose sheet of paper with a few lines on it. */
+function Sheet({ accent }: { accent: string }) {
+  return (
+    <svg viewBox="0 0 120 150" className="block w-full">
+      <rect
+        x="8"
+        y="10"
+        width="108"
+        height="136"
+        rx="10"
+        fill={INK}
+        opacity="0.16"
+      />
+      <rect width="108" height="136" rx="10" fill={PAPER} />
+      <rect x="16" y="20" width="52" height="9" rx="4.5" fill={accent} />
+      <rect x="16" y="44" width="76" height="7" rx="3.5" fill={LILAC} />
+      <rect x="16" y="62" width="60" height="7" rx="3.5" fill={LILAC} />
+      <rect x="16" y="80" width="72" height="7" rx="3.5" fill={LILAC} />
+      <rect x="16" y="104" width="40" height="7" rx="3.5" fill={LILAC} />
     </svg>
   );
 }
@@ -395,25 +422,6 @@ function Plane() {
       <path d="M174 74l80-68-72 96z" fill={LILAC} />
       <path d="M104 62l70 12 8 28z" fill="#CFC8FA" />
     </svg>
-  );
-}
-
-function Token({
-  children,
-  className,
-}: {
-  children: React.ReactNode;
-  className?: string;
-}) {
-  return (
-    <span
-      className={cn(
-        "grid aspect-square w-full place-items-center rounded-[28%] font-mono text-[2.6vw] font-bold leading-none shadow-[0_0.6vw_0_0_rgb(22_19_54/0.18)] lg:text-[1.35vw]",
-        className,
-      )}
-    >
-      {children}
-    </span>
   );
 }
 
@@ -569,19 +577,19 @@ export function Hero() {
           speed={17}
           depth={26}
           order={4}
-          className="left-[6%] bottom-[60%] w-[34vw] lg:w-[17vw]"
+          className="left-[4%] bottom-[60%] w-[30vw] lg:left-[7%] lg:w-[14vw]"
         >
-          <Tree />
+          <Books />
         </Layer>
         <Layer
           scene={scene}
-          speed={18}
-          depth={24}
+          speed={19}
+          depth={22}
           order={5}
-          className="right-[7%] bottom-[63%] w-[26vw] lg:w-[12.5vw]"
+          className="right-[5%] bottom-[66%] hidden w-[8vw] lg:block"
         >
-          <div className="rotate-[8deg]">
-            <Cap />
+          <div className="rotate-[10deg]">
+            <Sheet accent={CORAL} />
           </div>
         </Layer>
 
@@ -606,10 +614,10 @@ export function Hero() {
           speed={4}
           depth={40}
           order={6}
-          className="left-[27%] bottom-[55%] w-[40vw] lg:w-[22vw]"
+          className="left-[30%] bottom-[55%] w-[42vw] lg:left-[26%] lg:w-[23vw]"
         >
-          <div className="-rotate-[5deg]">
-            <CodeWindow />
+          <div className="-rotate-[4deg]">
+            <Laptop />
           </div>
         </Layer>
         <Layer
@@ -617,27 +625,29 @@ export function Hero() {
           speed={1}
           depth={48}
           order={7}
-          className="right-[21%] bottom-[53%] w-[30vw] lg:w-[15.5vw]"
+          className="right-[3%] bottom-[50%] w-[34vw] lg:right-[19%] lg:w-[19vw]"
         >
-          <Robot />
+          <div className="rotate-[3deg]">
+            <Chalkboard />
+          </div>
         </Layer>
         <Layer
           scene={scene}
           speed={-4}
           depth={54}
           order={8}
-          className="left-[8%] bottom-[30%] text-[30vw] lg:left-[12%] lg:text-[15vw]"
+          className="left-[7%] bottom-[25%] w-[30vw] lg:left-[13%] lg:w-[14vw]"
         >
-          <span className="display block whitespace-nowrap leading-none text-highlight [text-shadow:0.035em_0.035em_0_hsl(var(--coral)),0.07em_0.07em_0_#161336]">
-            {"{ }"}
-          </span>
+          <div className="-rotate-[8deg]">
+            <Notebook />
+          </div>
         </Layer>
         <Layer
           scene={scene}
           speed={-7}
           depth={60}
           order={9}
-          className="right-[6%] bottom-[27%] w-[42vw] lg:right-[12%] lg:w-[21vw]"
+          className="right-[6%] bottom-[25%] w-[42vw] lg:right-[12%] lg:w-[21vw]"
         >
           <div className="rotate-[4deg]">
             <Terminal />
@@ -648,65 +658,35 @@ export function Hero() {
           speed={-5}
           depth={50}
           order={9}
-          className="left-[42%] bottom-[23%] hidden w-[14vw] lg:block"
+          className="left-[43%] bottom-[24%] hidden w-[8.5vw] lg:block"
         >
-          <Books />
-        </Layer>
-        <Layer
-          scene={scene}
-          speed={-9}
-          depth={58}
-          order={10}
-          className="left-[37%] bottom-[40%] hidden w-[7vw] lg:block"
-        >
-          <div className="rotate-[14deg]">
-            <Chip />
-          </div>
+          <Mug />
         </Layer>
 
-        {/* Loose pieces drifting through the air. */}
+        {/* Loose paper drifting through the air. */}
         <Layer
           scene={scene}
           speed={-12}
           depth={70}
           order={8}
-          className="left-[9%] top-[30%] w-[11vw] lg:top-[24%] lg:w-[5vw]"
+          className="left-[8%] top-[31%] w-[13vw] lg:left-[20%] lg:top-[20%] lg:w-[5.5vw]"
         >
-          <div className="-rotate-12">
-            <Token className="bg-[#6C5CE7] text-[#FFFDF8]">{"</>"}</Token>
+          <div className="-rotate-[14deg]">
+            <Sheet accent={VIOLET} />
           </div>
         </Layer>
         <Layer
           scene={scene}
-          speed={-18}
-          depth={84}
+          speed={-20}
+          depth={88}
           order={9}
-          className="right-[9%] top-[33%] w-[9vw] lg:right-[38%] lg:top-[15%] lg:w-[4vw]"
+          className="right-[40%] top-[14%] hidden w-[4.6vw] lg:block"
         >
-          <div className="rotate-12">
-            <Token className="bg-[#FF7A59] text-[#161336]">;</Token>
-          </div>
-        </Layer>
-        <Layer
-          scene={scene}
-          speed={-24}
-          depth={96}
-          order={10}
-          className="left-[52%] top-[30%] hidden w-[4.4vw] lg:block"
-        >
-          <div className="rotate-6">
-            <Token className="bg-[#FFFDF8] text-[#161336]">01</Token>
-          </div>
-        </Layer>
-        <Layer
-          scene={scene}
-          speed={-15}
-          depth={76}
-          order={10}
-          className="right-[4%] top-[40%] hidden w-[4.6vw] lg:block"
-        >
-          <div className="-rotate-6">
-            <Token className="bg-[#161336] text-[#FFC933]">#</Token>
+          <div
+            aria-hidden
+            className="grid aspect-square rotate-[9deg] place-items-center bg-highlight font-mono text-[0.95vw] font-bold text-[#161336] shadow-[0_0.5vw_0_0_rgb(22_19_54/0.16)]"
+          >
+            TODO
           </div>
         </Layer>
 
@@ -726,10 +706,10 @@ export function Hero() {
           speed={-30}
           depth={120}
           order={11}
-          className="left-[-7%] bottom-[-6%] w-[30vw] lg:left-[-3%] lg:w-[14vw]"
+          className="left-[-3%] bottom-[-12%] w-[12vw] lg:left-[2%] lg:w-[8vw]"
         >
-          <div className="rotate-[14deg]">
-            <Coil />
+          <div className="rotate-[24deg]">
+            <Pencil />
           </div>
         </Layer>
         <Layer
