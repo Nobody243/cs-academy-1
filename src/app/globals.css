@@ -4,85 +4,102 @@
 
 @layer base {
   :root {
-    /* Paper, pine ink and one lime highlighter. */
-    --background: 40 33% 97%;
-    --foreground: 160 32% 8%;
-    --card: 40 40% 99%;
-    --card-foreground: 160 32% 8%;
-    --popover: 40 40% 99%;
-    --popover-foreground: 160 32% 8%;
-    --primary: 158 64% 19%;
-    --primary-foreground: 60 30% 97%;
-    --highlight: 72 92% 60%;
-    --highlight-foreground: 160 40% 8%;
-    --secondary: 40 22% 91%;
-    --secondary-foreground: 160 24% 12%;
-    --muted: 40 20% 93%;
-    --muted-foreground: 160 7% 35%;
-    --accent: 40 22% 90%;
-    --accent-foreground: 160 32% 8%;
-    --destructive: 0 72% 42%;
+    /* Cream paper, midnight-indigo ink, violet for actions, sunflower marker. */
+    --background: 36 60% 97%;
+    --foreground: 248 45% 14%;
+    --card: 36 70% 99%;
+    --card-foreground: 248 45% 14%;
+    --popover: 36 70% 99%;
+    --popover-foreground: 248 45% 14%;
+    --primary: 250 62% 48%;
+    --primary-foreground: 36 60% 97%;
+    --highlight: 44 100% 60%;
+    --highlight-foreground: 248 50% 12%;
+    --secondary: 250 36% 93%;
+    --secondary-foreground: 248 36% 18%;
+    --muted: 252 28% 94%;
+    --muted-foreground: 248 12% 38%;
+    --accent: 250 40% 92%;
+    --accent-foreground: 248 45% 14%;
+    --destructive: 356 72% 44%;
     --destructive-foreground: 0 0% 100%;
-    --success: 152 55% 28%;
-    --warning: 35 90% 34%;
-    --border: 40 14% 84%;
-    --input: 40 10% 74%;
-    --ring: 158 64% 19%;
+    --success: 174 62% 26%;
+    --warning: 26 90% 38%;
+    --border: 250 22% 86%;
+    --input: 250 14% 74%;
+    --ring: 250 62% 48%;
     --radius: 0.625rem;
 
-    /* Fixed "blackboard" surface, the same in both themes. */
-    --board: 160 34% 10%;
-    --bezel: 160 28% 9%;
-    --board-foreground: 60 22% 93%;
+    /* Fixed "night" surface, the same family in both themes. */
+    --board: 248 48% 14%;
+    --bezel: 248 42% 10%;
+    --board-foreground: 40 45% 95%;
 
-    --sidebar-background: 40 26% 94.5%;
-    --sidebar-foreground: 160 14% 20%;
-    --sidebar-primary: 158 64% 19%;
-    --sidebar-primary-foreground: 60 30% 97%;
-    --sidebar-accent: 40 20% 88%;
-    --sidebar-accent-foreground: 160 32% 8%;
-    --sidebar-border: 40 14% 84%;
-    --sidebar-ring: 158 64% 19%;
+    /* Illustration: sky from top to horizon, two ranges of hills, clouds. */
+    --sky-1: 36 80% 96%;
+    --sky-2: 22 100% 89%;
+    --sky-3: 268 82% 86%;
+    --hill-far: 258 72% 80%;
+    --hill-mid: 252 58% 62%;
+    --cloud: 0 0% 100%;
+    --coral: 10 90% 65%;
+
+    --sidebar-background: 250 40% 96%;
+    --sidebar-foreground: 248 20% 24%;
+    --sidebar-primary: 250 62% 48%;
+    --sidebar-primary-foreground: 36 60% 97%;
+    --sidebar-accent: 250 38% 90%;
+    --sidebar-accent-foreground: 248 45% 14%;
+    --sidebar-border: 250 22% 86%;
+    --sidebar-ring: 250 62% 48%;
   }
 
   .dark {
-    /* Blackboard: deep green slate, chalk text, lime as the only bright. */
-    --background: 162 26% 7%;
-    --foreground: 60 20% 92%;
-    --card: 162 22% 10%;
-    --card-foreground: 60 20% 92%;
-    --popover: 162 22% 10.5%;
-    --popover-foreground: 60 20% 92%;
-    --primary: 72 88% 62%;
-    --primary-foreground: 162 40% 7%;
-    --highlight: 72 88% 62%;
-    --highlight-foreground: 162 40% 7%;
-    --secondary: 162 16% 15%;
-    --secondary-foreground: 60 20% 92%;
-    --muted: 162 16% 13%;
-    --muted-foreground: 90 7% 66%;
-    --accent: 162 16% 17%;
-    --accent-foreground: 60 20% 92%;
-    --destructive: 4 76% 60%;
-    --destructive-foreground: 162 40% 7%;
-    --success: 150 50% 58%;
-    --warning: 40 90% 62%;
-    --border: 162 14% 19%;
-    --input: 162 12% 27%;
-    --ring: 72 88% 62%;
+    /* Night: deep indigo, cream text, sunflower as the only bright. */
+    --background: 248 42% 8%;
+    --foreground: 40 35% 93%;
+    --card: 248 36% 12%;
+    --card-foreground: 40 35% 93%;
+    --popover: 248 36% 13%;
+    --popover-foreground: 40 35% 93%;
+    --primary: 44 100% 62%;
+    --primary-foreground: 248 50% 10%;
+    --highlight: 44 100% 62%;
+    --highlight-foreground: 248 50% 10%;
+    --secondary: 248 28% 17%;
+    --secondary-foreground: 40 35% 93%;
+    --muted: 248 28% 15%;
+    --muted-foreground: 250 18% 70%;
+    --accent: 248 28% 19%;
+    --accent-foreground: 40 35% 93%;
+    --destructive: 4 80% 64%;
+    --destructive-foreground: 248 50% 10%;
+    --success: 168 55% 58%;
+    --warning: 32 95% 64%;
+    --border: 248 24% 21%;
+    --input: 248 20% 29%;
+    --ring: 44 100% 62%;
 
-    --board: 162 24% 12%;
-    --bezel: 162 10% 26%;
-    --board-foreground: 60 20% 92%;
+    --board: 248 36% 13%;
+    --bezel: 248 20% 28%;
+    --board-foreground: 40 35% 93%;
 
-    --sidebar-background: 162 26% 8.5%;
-    --sidebar-foreground: 70 10% 80%;
-    --sidebar-primary: 72 88% 62%;
-    --sidebar-primary-foreground: 162 40% 7%;
-    --sidebar-accent: 162 16% 15%;
-    --sidebar-accent-foreground: 60 20% 92%;
-    --sidebar-border: 162 14% 19%;
-    --sidebar-ring: 72 88% 62%;
+    --sky-1: 248 42% 8%;
+    --sky-2: 256 48% 15%;
+    --sky-3: 270 52% 27%;
+    --hill-far: 258 40% 30%;
+    --hill-mid: 252 42% 21%;
+    --cloud: 256 38% 24%;
+    --coral: 10 90% 66%;
+
+    --sidebar-background: 248 42% 9.5%;
+    --sidebar-foreground: 250 16% 80%;
+    --sidebar-primary: 44 100% 62%;
+    --sidebar-primary-foreground: 248 50% 10%;
+    --sidebar-accent: 248 28% 17%;
+    --sidebar-accent-foreground: 40 35% 93%;
+    --sidebar-border: 248 24% 21%;
+    --sidebar-ring: 44 100% 62%;
   }
 
   * {

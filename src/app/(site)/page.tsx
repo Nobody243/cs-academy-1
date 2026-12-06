@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { Counter } from "@/components/motion/counter";
 import { ParallaxImage } from "@/components/motion/parallax-image";
 import { Reveal, RevealText } from "@/components/motion/reveal";
 import { CourseRail } from "@/components/site/course-rail";
@@ -9,6 +10,7 @@ import { Journey } from "@/components/site/journey";
 import { Marquee } from "@/components/site/marquee";
 import { SectionHeading } from "@/components/site/section-heading";
 import { TrackList } from "@/components/site/track-list";
+import { Wave } from "@/components/site/wave";
 import { WebinarList } from "@/components/site/webinar-list";
 import {
   Accordion,
@@ -32,7 +34,9 @@ export default async function HomePage() {
   ]);
 
   // Featured courses lead the rail; the rest of the catalogue follows.
-  const rail = [...courses].sort((a, b) => Number(b.featured) - Number(a.featured));
+  const rail = [...courses].sort(
+    (a, b) => Number(b.featured) - Number(a.featured),
+  );
   const topics = [...new Set(courses.flatMap((c) => c.topics))];
   const facts = [
     { value: courses.length, label: "courses" },
@@ -43,20 +47,51 @@ export default async function HomePage() {
 
   return (
     <>
-      <Hero facts={facts} />
+      <Hero />
 
-      {topics.length > 0 && (
-        <div className="-rotate-1 scale-[1.02] bg-highlight py-4 text-highlight-foreground">
-          <Marquee className="display text-3xl uppercase sm:text-4xl">
-            {topics.map((topic) => (
-              <span key={topic} className="flex items-center [gap:var(--gap)]">
-                {topic}
-                <span aria-hidden className="size-2.5 rounded-full bg-current" />
-              </span>
-            ))}
-          </Marquee>
+      {/* The hero's ground carries straight on into this band. */}
+      <section className="board relative">
+        <div className="container pb-14 pt-6 sm:pb-20 sm:pt-10">
+          <Reveal className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end lg:gap-16">
+            <p className="display max-w-2xl text-balance text-4xl sm:text-5xl lg:text-6xl">
+              One sample term, built to be{" "}
+              <span className="text-highlight">clicked through.</span>
+            </p>
+            <dl className="grid grid-cols-4 gap-3 sm:gap-10">
+              {facts.map((fact) => (
+                <div key={fact.label}>
+                  <dd className="display text-5xl text-highlight sm:text-6xl">
+                    <Counter value={fact.value} />
+                  </dd>
+                  <dt className="mt-2 font-mono text-[9px] uppercase tracking-[0.1em] opacity-70 sm:text-xs sm:tracking-[0.14em]">
+                    {fact.label}
+                  </dt>
+                </div>
+              ))}
+            </dl>
+          </Reveal>
         </div>
-      )}
+
+        {topics.length > 0 && (
+          <div className="relative z-10 -rotate-1 scale-[1.02] bg-highlight py-4 text-highlight-foreground">
+            <Marquee className="display text-3xl uppercase sm:text-4xl">
+              {topics.map((topic) => (
+                <span
+                  key={topic}
+                  className="flex items-center [gap:var(--gap)]"
+                >
+                  {topic}
+                  <span
+                    aria-hidden
+                    className="size-2.5 rounded-full bg-current"
+                  />
+                </span>
+              ))}
+            </Marquee>
+          </div>
+        )}
+        <Wave className="fill-background" />
+      </section>
 
       {/* Courses */}
       {rail.length > 0 ? (
@@ -71,7 +106,11 @@ export default async function HomePage() {
         </CourseRail>
       ) : (
         <section className="container py-20">
-          <SectionHeading index="01" label="The catalogue" title="Start with one of these." />
+          <SectionHeading
+            index="01"
+            label="The catalogue"
+            title="Start with one of these."
+          />
           <p className="mt-10 rounded-3xl border border-dashed p-10 text-center text-sm text-muted-foreground">
             No courses have been published yet.
           </p>
@@ -79,8 +118,9 @@ export default async function HomePage() {
       )}
 
       {/* Tracks */}
-      <section className="board rounded-t-[2.5rem]">
-        <div className="container py-20 sm:py-28">
+      <Wave shape={1} className="fill-[hsl(var(--board))]" />
+      <section className="board">
+        <div className="container pb-20 pt-10 sm:pb-24 sm:pt-14">
           <SectionHeading
             index="02"
             label="Learning tracks"
@@ -95,9 +135,12 @@ export default async function HomePage() {
       </section>
 
       {/* How it works */}
-      <section className="board">
-        <div className="rounded-t-[2.5rem] bg-background text-foreground">
-          <div className="container py-20 sm:py-28">
+      <section>
+        <div className="board">
+          <Wave shape={2} flip className="fill-background" />
+        </div>
+        <div>
+          <div className="container pb-20 pt-10 sm:pb-28 sm:pt-14">
             <SectionHeading
               index="03"
               label="How it works"
@@ -132,10 +175,18 @@ export default async function HomePage() {
             />
           </p>
           <Reveal delay={0.2}>
-            <Button asChild variant="outline" size="lg" className="group mt-10 border-foreground/25">
+            <Button
+              asChild
+              variant="outline"
+              size="lg"
+              className="group mt-10 border-foreground/25"
+            >
               <Link href="/about">
                 How the academy teaches
-                <ArrowRight aria-hidden className="transition-transform group-hover:translate-x-1" />
+                <ArrowRight
+                  aria-hidden
+                  className="transition-transform group-hover:translate-x-1"
+                />
               </Link>
             </Button>
           </Reveal>
@@ -144,8 +195,8 @@ export default async function HomePage() {
 
       {/* Instructors */}
       {instructors.length > 0 && (
-        <section className="border-t">
-          <div className="container py-20 sm:py-28">
+        <section>
+          <div className="container pb-20 pt-6 sm:pb-28 sm:pt-10">
             <SectionHeading
               index="04"
               label="Instructors"
@@ -156,7 +207,12 @@ export default async function HomePage() {
             />
             <ul className="mt-14 grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
               {instructors.slice(0, 4).map((instructor, i) => (
-                <Reveal as="li" key={instructor.id} delay={i * 0.08} className={i % 2 ? "lg:mt-14" : ""}>
+                <Reveal
+                  as="li"
+                  key={instructor.id}
+                  delay={i * 0.08}
+                  className={i % 2 ? "lg:mt-14" : ""}
+                >
                   <InstructorCard instructor={instructor} compact />
                 </Reveal>
               ))}
@@ -166,8 +222,9 @@ export default async function HomePage() {
       )}
 
       {/* Webinars */}
-      <section id="webinars" className="scroll-mt-16 border-t bg-card">
-        <div className="container py-20 sm:py-28">
+      <Wave shape={1} flip className="fill-secondary" />
+      <section id="webinars" className="scroll-mt-16 bg-secondary">
+        <div className="container pb-16 pt-10 sm:pb-20 sm:pt-14">
           <SectionHeading
             index="05"
             label="Upcoming webinars"
@@ -179,6 +236,7 @@ export default async function HomePage() {
             <WebinarList webinars={webinars.slice(0, 4)} />
           </Reveal>
         </div>
+        <Wave shape={0} className="fill-background" />
       </section>
 
       {/* FAQ */}
@@ -217,7 +275,10 @@ export default async function HomePage() {
               No sign-up required
             </p>
             <h2 className="display mt-5 max-w-4xl text-6xl sm:text-8xl">
-              <RevealText text="See it from both sides of the classroom." mark="both sides" />
+              <RevealText
+                text="See it from both sides of the classroom."
+                mark="both sides"
+              />
             </h2>
             <div className="mt-10 flex flex-wrap gap-3">
               <Button asChild size="lg" variant="highlight">
