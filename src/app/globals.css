@@ -314,3 +314,65 @@ html.lenis body {
     display: none;
   }
 }
+
+/* Decode intro: the name is unscrambled cell by cell. See site/intro.tsx. */
+.intro-code {
+  justify-items: center;
+  width: min(90vw, 64rem);
+  gap: clamp(1.1rem, 2.6vw, 2rem);
+}
+.intro-code-row {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: clamp(0.2rem, 0.9vw, 0.7rem);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: min(11vw, 8rem);
+  font-weight: 700;
+  line-height: 1;
+}
+.intro-code-row > span {
+  display: grid;
+  place-items: center;
+  padding-block: 0.22em 0.18em;
+  border-bottom: 0.05em solid rgb(255 253 248 / 0.18);
+  color: rgb(143 131 240 / 0.75);
+  transition:
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+.intro-code-row > span[data-state="gap"] {
+  border-color: transparent;
+}
+.intro-code-row > span[data-state="set"] {
+  border-color: #ffc933;
+  color: #fffdf8;
+}
+.intro-code-row > span[data-state="set"][data-lead="true"] {
+  color: #ffc933;
+}
+.intro-code-row > span[data-state="set"] > span {
+  animation: intro-code-set 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.intro-code-line {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: clamp(0.7rem, 1.7vw, 1.05rem);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgb(255 253 248 / 0.65);
+  opacity: 0;
+  transform: translateY(0.5em);
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.intro:not([data-phase="decode"]) .intro-code-line {
+  opacity: 1;
+  transform: none;
+}
+@keyframes intro-code-set {
+  from {
+    transform: translateY(-0.22em) scale(1.25);
+    color: #ff7a59;
+  }
+}
