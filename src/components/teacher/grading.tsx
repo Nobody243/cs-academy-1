@@ -185,7 +185,7 @@ function SubmissionTable({
               return (
                 <TableRow key={submission.id}>
                   <TableCell className="font-medium">{studentName}</TableCell>
-                  <TableCell className="whitespace-normal">
+                  <TableCell className="min-w-[13rem] whitespace-normal">
                     <p>{assignment.title}</p>
                     <p className="font-mono text-xs text-muted-foreground">
                       {assignment.courseTitle}

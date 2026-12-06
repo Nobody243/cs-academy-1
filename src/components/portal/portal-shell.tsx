@@ -214,7 +214,7 @@ export function PortalShell({
               {user.isDemo && (
                 <Badge
                   variant="outline"
-                  className="hidden rounded-sm font-mono font-normal sm:inline-flex"
+                  className="hidden shrink-0 rounded-sm font-mono font-normal lg:inline-flex"
                   title="Sample data. Changes are stored in this browser only."
                 >
                   Demo data · saved in this browser
@@ -223,7 +223,7 @@ export function PortalShell({
               <ThemeToggle />
             </div>
           </header>
-          <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-8 sm:py-10">
+          <main id="main" className="mx-auto w-full min-w-0 max-w-6xl flex-1 px-4 py-8 sm:px-8 sm:py-10">
             {children}
           </main>
         </SidebarInset>

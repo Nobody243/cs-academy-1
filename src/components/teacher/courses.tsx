@@ -61,7 +61,7 @@ export function TeacherCourses() {
                   <TableBody>
                     {items.map(({ course, studentCount, averageProgress, pendingSubmissions }) => (
                       <TableRow key={course.id}>
-                        <TableCell className="whitespace-normal">
+                        <TableCell className="min-w-[13rem] whitespace-normal">
                           <Link
                             href={`/teacher/courses/${course.id}`}
                             className="font-medium hover:underline"

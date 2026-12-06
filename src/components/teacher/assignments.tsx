@@ -248,7 +248,7 @@ export function TeacherAssignments() {
                   <TableBody>
                     {items.map(({ assignment, submitted, graded, enrolled }) => (
                       <TableRow key={assignment.id}>
-                        <TableCell className="whitespace-normal">
+                        <TableCell className="min-w-[13rem] whitespace-normal">
                           <p className="font-medium">{assignment.title}</p>
                           <p className="font-mono text-xs text-muted-foreground">
                             {assignment.courseTitle}
