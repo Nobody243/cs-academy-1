@@ -5,6 +5,7 @@ import { ParallaxImage } from "@/components/motion/parallax-image";
 import { Reveal, RevealText } from "@/components/motion/reveal";
 import { CourseRail } from "@/components/site/course-rail";
 import { Hero } from "@/components/site/hero";
+import { Intro } from "@/components/site/intro";
 import { InstructorCard } from "@/components/site/instructor-card";
 import { Journey } from "@/components/site/journey";
 import { Marquee } from "@/components/site/marquee";
@@ -47,6 +48,7 @@ export default async function HomePage() {
 
   return (
     <>
+      <Intro />
       <Hero />
 
       {/* The hero's ground carries straight on into this band. */}

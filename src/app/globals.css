@@ -201,3 +201,87 @@ html.lenis body {
 .lenis.lenis-smooth [data-lenis-prevent] {
   overscroll-behavior: contain;
 }
+
+/* Opening scene on the first load of a visit. See components/site/intro.tsx. */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: linear-gradient(
+    to bottom,
+    hsl(var(--sky-1)) 0%,
+    hsl(var(--sky-2)) 45%,
+    hsl(var(--sky-3)) 100%
+  );
+  animation: intro-lift 0.9s cubic-bezier(0.76, 0, 0.24, 1) 1.55s forwards;
+}
+[data-intro="seen"] .intro {
+  display: none;
+}
+.intro-word {
+  position: absolute;
+  inset-inline: 0;
+  top: 16%;
+  text-align: center;
+  font-size: clamp(2.4rem, 7vw, 6rem);
+  color: hsl(var(--foreground));
+  animation: intro-word 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+}
+.intro-sun {
+  position: absolute;
+  left: 50%;
+  top: 34%;
+  width: clamp(9rem, 22vw, 17rem);
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  background: hsl(var(--highlight));
+  box-shadow:
+    0 0 0 2.5vw hsl(var(--highlight) / 0.2),
+    0 0 0 6vw hsl(var(--highlight) / 0.09);
+  animation: intro-sun 1.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.intro-ridge {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  width: 100%;
+  animation: intro-ridge 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.intro-edge {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(100% - 1px);
+  width: 100%;
+  height: clamp(3rem, 9vw, 7rem);
+  fill: hsl(var(--ridge-5));
+}
+@keyframes intro-lift {
+  to {
+    transform: translateY(-125%);
+    visibility: hidden;
+  }
+}
+@keyframes intro-word {
+  from {
+    opacity: 0;
+    transform: translateY(1.2rem);
+  }
+}
+@keyframes intro-sun {
+  from {
+    transform: translate(-50%, 70vh);
+  }
+  to {
+    transform: translate(-50%, 0);
+  }
+}
+@keyframes intro-ridge {
+  from {
+    transform: translateY(100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro {
+    display: none;
+  }
+}
