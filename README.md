@@ -40,6 +40,10 @@ Both portals share one app shell (sidebar, top bar, mobile drawer) and are guard
 | --- | --- |
 | ![Course detail](docs/screenshots/course.jpg) | ![Teacher portal overview](docs/screenshots/teacher.jpg) |
 
+| Intro | Student portal |
+| --- | --- |
+| ![Opening animation: a selection sort played out in bars](docs/screenshots/intro.jpg) | ![Student portal overview](docs/screenshots/student.jpg) |
+
 ## Tech stack
 
 | Area      | Choice                                                            |
